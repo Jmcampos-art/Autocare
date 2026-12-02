@@ -1,279 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AUTOCARE — Entenda seu carro. Cuide dele.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#101C2C; --blue:#2477D4; --graphite:#292F38; --light:#E9EDF2;
-  --white:#fff; --green:#27AE60; --yellow:#F2B544; --red:#DC4545;
-  --bg:#F5F7FA; --border:#DDE3EB; --text:#1A2433; --muted:#68748A;
-  --radius:14px; --radius-sm:10px; --shadow:0 4px 18px rgba(16,28,44,.06);
-  --shadow-lg:0 12px 40px rgba(16,28,44,.12);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-input,select,textarea{font-family:inherit;font-size:15px}
-img,svg{max-width:100%}
-.container{max-width:1240px;margin:0 auto;padding:0 20px;width:100%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102238">
+  <meta name="description" content="AutoCare: aprenda cuidados básicos com seu carro, organize revisões e entenda quando procurar um profissional.">
+  <title>AutoCare — Aprenda a cuidar do seu carro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#102238;--ink-2:#1b344f;--blue:#2479d8;--blue-2:#eaf3ff;--paper:#f4f7fb;--white:#fff;--text:#172638;--muted:#64748b;--line:#dce5ef;--green:#168653;--green-bg:#e9f7ef;--amber:#a96b08;--amber-bg:#fff5df;--red:#c13e3e;--red-bg:#fff0ef;--radius:18px;--shadow:0 12px 32px rgba(16,34,56,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.6 "DM Sans",sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #83baff;outline-offset:2px}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(16,34,56,.97);color:white;backdrop-filter:blur(12px);box-shadow:0 4px 18px #10223820}.topbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3d9aff,#1762b5);display:grid;place-items:center;font-size:19px}.brand span span{color:#70b4ff}.nav{display:flex;gap:5px;align-items:center}.nav a{padding:9px 12px;border-radius:10px;color:#c9d7e7;font-size:13px;font-weight:600}.nav a:hover,.nav a.active{background:#ffffff17;color:#fff}.menu{display:none;border:1px solid #ffffff35;background:#ffffff12;color:white;border-radius:10px;padding:8px 12px}
+main{padding:30px 0 68px}.hero{position:relative;overflow:hidden;border-radius:26px;padding:clamp(28px,5vw,58px);background:radial-gradient(circle at 90% 15%,#2e6cae 0,transparent 30%),linear-gradient(120deg,#102238,#1b3c5e);color:white;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff18;border-radius:50%;right:-100px;bottom:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#ffffff14;color:#b9dcff;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.hero h1{max-width:690px;margin:18px 0 12px;font:800 clamp(32px,5vw,52px)/1.1 Manrope,sans-serif;letter-spacing:-2px}.hero p{max-width:620px;color:#d0dceb;font-size:16px;margin:0 0 25px}.actions{display:flex;flex-wrap:wrap;gap:11px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border:1px solid transparent;border-radius:11px;font-weight:700;font-size:13px;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--blue);color:#fff}.primary:hover{background:#1768bf}.light{background:white;color:var(--ink)}.outline{background:transparent;border-color:#ffffff55;color:white}.soft{background:var(--blue-2);color:#185da7}.danger{background:var(--red-bg);color:var(--red);border-color:#f4d0ce}
+.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.section-head h2{font:800 clamp(22px,3vw,28px) Manrope,sans-serif;letter-spacing:-.8px;color:var(--ink);margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.muted{color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,1fr);margin-top:20px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 16px #10223808}.stat .ico{font-size:20px}.stat strong{display:block;font:800 25px Manrope;color:var(--ink);margin-top:5px}.stat small{color:var(--muted);font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 5px 18px #10223808}.card h3{margin:0 0 7px;font:800 16px Manrope;color:var(--ink)}.card p{margin:0;color:var(--muted);font-size:13px}.cards{grid-template-columns:repeat(3,1fr)}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.iconbox{width:42px;height:42px;border-radius:13px;background:var(--blue-2);display:grid;place-items:center;font-size:21px}.tag{display:inline-flex;padding:4px 9px;border-radius:99px;background:#edf1f6;color:#536579;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.tag.green{background:var(--green-bg);color:var(--green)}.tag.amber{background:var(--amber-bg);color:var(--amber)}.card .card-link{display:inline-flex;margin-top:16px;color:#1768bf;font-size:12px;font-weight:800}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 5px 18px #10223808}.two{grid-template-columns:1.05fr .95fr}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#34465b}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:11px 12px;color:var(--text);font-size:13px}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{outline:0;border-color:#7ab4f3;box-shadow:0 0 0 3px #2479d81a}.hint{font-size:11px;color:var(--muted)}.notice{padding:13px 15px;border-radius:12px;font-size:12px;margin:12px 0}.notice.info{background:var(--blue-2);color:#245a91}.notice.warn{background:var(--amber-bg);color:#80550c}.notice.safe{background:var(--green-bg);color:#176743}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.task input{width:17px;height:17px;margin-top:3px;accent-color:var(--green)}.task strong{display:block;font-size:13px;color:var(--ink)}.task small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.task.done{background:#f5fbf7}.task.done strong{text-decoration:line-through;color:#748477}
+.guide{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}.guide:last-child{border:0}.guide .iconbox{flex-shrink:0}.guide h3{font-size:14px;margin:0 0 3px}.guide p{font-size:12px;margin:0;color:var(--muted)}.guide button{margin-top:8px;border:0;background:none;padding:0;color:#1768bf;font-size:12px;font-weight:800}
+.searchrow{display:flex;gap:10px;margin-bottom:16px}.searchrow .search{max-width:420px}
+details{border:1px solid var(--line);border-radius:12px;background:white;padding:14px 16px}details+details{margin-top:9px}summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:13px}details p{font-size:12px;color:var(--muted);margin:10px 0 0}
+footer{background:var(--ink);color:#c8d5e4;padding:28px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{color:white}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}
+@media(max-width:850px){.nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);padding:12px 18px 18px;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:12px}.menu{display:block}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1160px)}main{padding-top:16px}.hero{border-radius:20px}.hero h1{letter-spacing:-1.2px}.cards{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.section-head{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#inicio" aria-label="AutoCare início"><span class="brand-mark">🚘</span><span>Auto<span>Care</span></span></a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#aprenda">Aprenda</a><a href="#cuidados">Cuidados</a><a href="#planejador">Planejador</a><a href="#garagem">Minha garagem</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+  </div>
+</header>
+<main class="wrap" id="inicio">
+  <section class="hero">
+    <span class="eyebrow">● Educação automotiva para todos</span>
+    <h1>Conheça seu carro.<br>Cuide melhor dele.</h1>
+    <p>Aprenda os cuidados básicos, entenda os sinais do veículo e organize a manutenção — com informação simples e responsável.</p>
+    <div class="actions"><a class="btn primary" href="#aprenda">Começar a aprender <span aria-hidden="true">→</span></a><a class="btn outline" href="#planejador">Organizar manutenção</a></div>
+  </section>
 
-/* HEADER */
-.header{background:var(--navy);color:var(--white);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.15)}
-.header .container{display:flex;align-items:center;gap:20px;height:70px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:800;font-size:22px;letter-spacing:.5px}
-.logo:hover{text-decoration:none}
-.logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#1a5aa8);font-size:14px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.logo-text span{color:var(--blue)}
-.nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{color:#C6D0DC;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
-.nav a:hover,.nav a.active{background:rgba(36,119,212,.18);color:#fff;text-decoration:none}
-.header-actions{display:flex;align-items:center;gap:10px}
-.search-box{position:relative;display:flex;align-items:center}
-.search-box input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px 8px 34px;color:#fff;width:220px;font-size:13px}
-.search-box input::placeholder{color:#8A96A6}
-.search-box input:focus{outline:none;border-color:var(--blue);background:rgba(255,255,255,.12)}
-.search-box svg{position:absolute;left:10px;width:16px;height:16px;color:#8A96A6}
-.search-results{position:absolute;top:calc(100% + 8px);right:0;background:#fff;color:var(--text);border-radius:12px;box-shadow:var(--shadow-lg);width:320px;max-height:360px;overflow:auto;display:none;z-index:200;border:1px solid var(--border)}
-.search-results.active{display:block}
-.search-results a{display:block;padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);font-size:13px}
-.search-results a:last-child{border-bottom:none}
-.search-results a:hover{background:var(--light);text-decoration:none}
-.search-results small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.user-btn{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:500}
-.user-btn:hover{background:rgba(255,255,255,.18);text-decoration:none}
-.user-avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);font-weight:700;font-size:12px}
-.menu-toggle{display:none;background:rgba(255,255,255,.1);border-radius:8px;padding:6px;color:#fff}
+  <section class="grid stats" aria-label="Resumo da plataforma">
+    <div class="stat"><span class="ico">📚</span><strong>6</strong><small>Guias para começar</small></div>
+    <div class="stat"><span class="ico">🧰</span><strong id="doneCount">0</strong><small>Cuidados concluídos</small></div>
+    <div class="stat"><span class="ico">🚗</span><strong id="vehicleCount">0</strong><small>Veículos cadastrados</small></div>
+    <div class="stat"><span class="ico">🛡️</span><strong>100%</strong><small>Foco em segurança</small></div>
+  </section>
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14px;transition:transform .12s,box-shadow .12s,background .12s;border:1px solid transparent}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:#1c68bd;text-decoration:none;color:#fff}
-.btn-secondary{background:var(--navy);color:#fff}
-.btn-secondary:hover{background:#1a2b42;text-decoration:none;color:#fff}
-.btn-outline{background:#fff;color:var(--text);border-color:var(--border)}
-.btn-outline:hover{background:var(--light);text-decoration:none;color:var(--text)}
-.btn-danger{background:var(--red);color:#fff}
-.btn-danger:hover{background:#b83737;text-decoration:none;color:#fff}
-.btn-ghost{background:transparent;color:var(--blue);padding:8px 12px}
-.btn-ghost:hover{background:rgba(36,119,212,.08);text-decoration:none}
-.btn-sm{padding:7px 14px;font-size:13px}
-.btn-block{width:100%}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+  <section class="section" id="aprenda">
+    <div class="section-head"><div><h2>Trilha de aprendizagem</h2><p>Comece pelo essencial e avance no seu ritmo.</p></div><span class="tag green">Nível iniciante</span></div>
+    <div class="grid cards">
+      <article class="card"><div class="card-top"><span class="iconbox">🧭</span><span class="tag">Aula 01</span></div><h3>Conhecendo o veículo</h3><p>Entenda os principais sistemas, os documentos e onde encontrar as informações do fabricante.</p><a class="card-link" href="#cuidados">Explorar guia →</a></article>
+      <article class="card"><div class="card-top"><span class="iconbox">🛞</span><span class="tag">Aula 02</span></div><h3>Pneus e calibragem</h3><p>Saiba onde conferir a pressão recomendada e como observar o estado geral dos pneus.</p><a class="card-link" href="#cuidados">Explorar guia →</a></article>
+      <article class="card"><div class="card-top"><span class="iconbox">💡</span><span class="tag">Aula 03</span></div><h3>Luzes do painel</h3><p>Aprenda a reconhecer avisos e a entender quando é necessário parar em local seguro.</p><a class="card-link" href="#cuidados">Explorar guia →</a></article>
+      <article class="card"><div class="card-top"><span class="iconbox">🧴</span><span class="tag">Aula 04</span></div><h3>Fluidos do veículo</h3><p>Conheça os reservatórios e por que a conferência deve seguir o manual do proprietário.</p><a class="card-link" href="#cuidados">Explorar guia →</a></article>
+      <article class="card"><div class="card-top"><span class="iconbox">🌧️</span><span class="tag">Aula 05</span></div><h3>Visibilidade</h3><p>Cuidados com palhetas, limpador de para-brisa, vidros e iluminação externa.</p><a class="card-link" href="#cuidados">Explorar guia →</a></article>
+      <article class="card"><div class="card-top"><span class="iconbox">📅</span><span class="tag">Aula 06</span></div><h3>Revisões preventivas</h3><p>Entenda o calendário de manutenção e mantenha o histórico de serviços organizado.</p><a class="card-link" href="#planejador">Montar meu plano →</a></article>
+    </div>
+  </section>
 
-/* LAYOUT */
-.main{flex:1;padding:32px 0 60px}
-.section{margin-bottom:52px}
-.section-title{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
-.section-subtitle{color:var(--muted);font-size:15px;margin-bottom:24px;max-width:640px}
-.grid{display:grid;gap:18px}
-.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  <section class="section" id="cuidados">
+    <div class="section-head"><div><h2>Guias rápidos</h2><p>Orientações introdutórias para cuidados do dia a dia.</p></div></div>
+    <div class="grid two">
+      <div class="panel">
+        <div class="guide"><span class="iconbox">🛞</span><div><h3>Conferência visual dos pneus</h3><p>Procure danos aparentes e desgaste irregular. A pressão deve ser verificada com os pneus frios e conforme a etiqueta do veículo ou o manual.</p><button type="button" data-guide="pneus">Ver orientação completa ↓</button></div></div>
+        <div class="guide"><span class="iconbox">💡</span><div><h3>Checagem das luzes</h3><p>Com o veículo parado em local seguro, peça ajuda a um adulto para confirmar se lanternas, faróis, setas e luzes de freio funcionam.</p><button type="button" data-guide="luzes">Ver orientação completa ↓</button></div></div>
+        <div class="guide"><span class="iconbox">🌧️</span><div><h3>Palhetas e para-brisa</h3><p>Observe rachaduras, sujeira e sinais de ressecamento. Se a visibilidade estiver comprometida, não siga viagem.</p><button type="button" data-guide="visibilidade">Ver orientação completa ↓</button></div></div>
+        <div class="guide"><span class="iconbox">📖</span><div><h3>Manual do proprietário</h3><p>É a referência para especificações, intervalos de revisão, fluidos e alertas específicos do seu modelo.</p><button type="button" data-guide="manual">Ver orientação completa ↓</button></div></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px;font:800 17px Manrope;color:var(--ink)">Antes de qualquer verificação</h3>
+        <div class="notice info">Estacione em local plano e seguro, acione o freio de estacionamento e desligue o motor. Aguarde o resfriamento quando necessário.</div>
+        <div class="notice warn">Nunca abra a tampa do sistema de arrefecimento com o motor quente. O sistema pode estar pressurizado e causar queimaduras.</div>
+        <div class="notice warn">Não entre embaixo de um veículo apoiado apenas por um macaco. Não tente mexer em freios, direção, airbags, combustível ou sistemas de alta tensão.</div>
+        <div class="notice safe">Se houver dúvida, vazamento, cheiro incomum, fumaça ou alerta importante no painel, interrompa o uso em segurança e procure um responsável ou profissional qualificado.</div>
+      </div>
+    </div>
+    <div class="panel hidden" id="guideDetail" style="margin-top:15px" aria-live="polite"></div>
+  </section>
 
-/* CARDS */
-.card{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-.card.link:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);cursor:pointer}
-.card-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.card-desc{color:var(--muted);font-size:14px}
-.card-icon{font-size:22px}
-.card-meta{display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.card-meta span{display:flex;align-items:center;gap:4px}
+  <section class="section" id="planejador">
+    <div class="section-head"><div><h2>Meu planejador de cuidados</h2><p>Marque o que já foi conferido e mantenha uma rotina organizada.</p></div></div>
+    <div class="grid two">
+      <div class="panel">
+        <div class="card-top"><h3 style="margin:0">Checklist básico</h3><span class="tag">Rotina</span></div>
+        <div class="task-list" id="taskList">
+          <label class="task"><input type="checkbox" data-task="manual"><span><strong>Consultar o manual do veículo</strong><small>Localizar o plano de manutenção recomendado.</small></span></label>
+          <label class="task"><input type="checkbox" data-task="pneus"><span><strong>Observar os pneus</strong><small>Verificar visualmente danos e desgaste; pressão conforme fabricante.</small></span></label>
+          <label class="task"><input type="checkbox" data-task="luzes"><span><strong>Conferir a iluminação</strong><small>Faróis, lanternas, setas e luzes de freio com ajuda.</small></span></label>
+          <label class="task"><input type="checkbox" data-task="palhetas"><span><strong>Observar palhetas e vidros</strong><small>Confirmar boas condições e visibilidade.</small></span></label>
+          <label class="task"><input type="checkbox" data-task="revisao"><span><strong>Verificar a data da próxima revisão</strong><small>Seguir prazo e quilometragem do manual.</small></span></label>
+        </div>
+        <p class="hint" style="margin:13px 0 0">As marcações ficam salvas neste dispositivo e podem ser apagadas ao limpar os dados do navegador.</p>
+        <button class="btn soft" id="resetTasks" type="button" style="margin-top:13px">Limpar checklist</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 7px;font:800 17px Manrope;color:var(--ink)">Registrar um serviço</h3>
+        <p class="muted" style="font-size:12px;margin:0 0 15px">Anote revisões e serviços realizados por profissionais.</p>
+        <form id="serviceForm" class="formgrid">
+          <div class="field"><label for="serviceDate">Data</label><input id="serviceDate" type="date" required></div>
+          <div class="field"><label for="serviceKm">Quilometragem (km)</label><input id="serviceKm" type="number" min="0" placeholder="Ex.: 45000" required></div>
+          <div class="field full"><label for="serviceName">Serviço realizado</label><input id="serviceName" maxlength="80" placeholder="Ex.: revisão periódica" required></div>
+          <div class="field full"><label for="serviceNotes">Observações (opcional)</label><textarea id="serviceNotes" maxlength="240" placeholder="Oficina, recomendações recebidas..."></textarea></div>
+          <div class="field full"><button class="btn primary" type="submit">Salvar registro</button></div>
+        </form>
+        <div id="serviceHistory" style="margin-top:17px" aria-live="polite"><p class="empty">Nenhum serviço registrado ainda.</p></div>
+      </div>
+    </div>
+  </section>
 
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#1a2b42 100%);color:#fff;border-radius:20px;padding:56px 44px;position:relative;overflow:hidden;margin-bottom:44px}
-.hero::before{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(36,119,212,.4),transparent 70%)}
-.hero::after{content:"";position:absolute;left:-60px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(39,174,96,.18),transparent 70%)}
-.hero-content{position:relative;max-width:720px;z-index:1}
-.hero-badge{display:inline-block;background:rgba(36,119,212,.2);color:#8CB8EE;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:18px;border:1px solid rgba(36,119,212,.3)}
-.hero h1{font-size:clamp(28px,4.5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
-.hero p{font-size:16px;color:#C6D0DC;margin-bottom:28px;max-width:560px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero-actions .btn-outline{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
-.hero-actions .btn-outline:hover{background:rgba(255,255,255,.18);color:#fff}
+  <section class="section" id="garagem">
+    <div class="section-head"><div><h2>Minha garagem</h2><p>Cadastre localmente as informações básicas do veículo.</p></div></div>
+    <div class="grid two">
+      <div class="panel">
+        <h3 style="margin:0 0 14px;font:800 17px Manrope;color:var(--ink)">Dados do veículo</h3>
+        <form id="vehicleForm" class="formgrid">
+          <div class="field"><label for="vBrand">Marca</label><input id="vBrand" maxlength="40" placeholder="Ex.: Toyota" required></div>
+          <div class="field"><label for="vModel">Modelo</label><input id="vModel" maxlength="50" placeholder="Ex.: Corolla" required></div>
+          <div class="field"><label for="vYear">Ano</label><input id="vYear" type="number" min="1950" max="2035" placeholder="Ex.: 2022"></div>
+          <div class="field"><label for="vKm">Quilometragem atual</label><input id="vKm" type="number" min="0" placeholder="Ex.: 35000"></div>
+          <div class="field full"><button class="btn primary" type="submit">Salvar veículo</button></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font:800 17px Manrope;color:var(--ink)">Veículo cadastrado</h3>
+        <div id="vehicleDisplay" class="empty">Você ainda não cadastrou um veículo.</div>
+        <div class="notice info">Seus dados ficam apenas no armazenamento local deste navegador. Não informe placa, documentos, endereço ou dados pessoais.</div>
+      </div>
+    </div>
+  </section>
 
-/* BADGES */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.2px}
-.badge-blue{background:rgba(36,119,212,.12);color:var(--blue)}
-.badge-green{background:rgba(39,174,96,.12);color:var(--green)}
-.badge-yellow{background:rgba(242,181,68,.18);color:#9c6f12}
-.badge-red{background:rgba(220,69,69,.12);color:var(--red)}
-.badge-gray{background:var(--light);color:var(--graphite)}
+  <section class="section" id="duvidas">
+    <div class="section-head"><div><h2>Dúvidas frequentes</h2><p>Respostas gerais para começar com segurança.</p></div></div>
+    <div class="grid two">
+      <div>
+        <details><summary>Com que frequência devo fazer revisão?</summary><p>Depende do modelo, ano, uso e recomendações do fabricante. Consulte o manual e respeite os intervalos por tempo ou quilometragem, o que ocorrer primeiro.</p></details>
+        <details><summary>Posso completar qualquer fluido?</summary><p>Não. Cada veículo exige especificações próprias. Confira o manual e peça orientação a um profissional. Nunca misture produtos por tentativa.</p></details>
+        <details><summary>O que fazer se uma luz vermelha acender?</summary><p>Procure um local seguro para parar assim que possível. Consulte o manual. Se indicar pressão do óleo, temperatura elevada ou falha grave, não continue dirigindo; solicite assistência.</p></details>
+      </div>
+      <div>
+        <details><summary>É seguro aprender manutenção em casa?</summary><p>É possível aprender inspeções visuais simples com supervisão. Reparos em freios, direção, suspensão, airbags, combustível e alta tensão devem ficar com profissionais qualificados.</p></details>
+        <details><summary>Como saber a pressão correta dos pneus?</summary><p>Consulte a etiqueta do veículo ou o manual. A recomendação pode variar conforme carga e medida dos pneus; não use um valor genérico da internet.</p></details>
+        <details><summary>O AutoCare substitui uma oficina?</summary><p>Não. O conteúdo é educativo e não substitui diagnóstico, manual do fabricante, inspeção presencial ou serviço de um mecânico qualificado.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><strong>AutoCare</strong><br>Aprender é o primeiro passo para cuidar melhor.</div><div>Conteúdo educativo. Segurança sempre em primeiro lugar.<br>© <span id="year"></span> AutoCare</div></div></footer>
 
-/* FORMS */
-.form-group{margin-bottom:18px}
-.form-group label{display:block;font-size:13px;font-weight:600;color:var(--graphite);margin-bottom:6px}
-.form-control{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:14px;transition:border-color .15s,box-shadow .15s}
-.form-control:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,119,212,.15)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-hint{font-size:12px;color:var(--muted);margin-top:5px}
-.alert{padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
-.alert-info{background:#EAF2FB;color:#1a4d80;border-left:4px solid var(--blue)}
-.alert-warn{background:#FFF6E5;color:#8a6414;border-left:4px solid var(--yellow)}
-.alert-danger{background:#FDECEC;color:#a12c2c;border-left:4px solid var(--red)}
-.alert-success{background:#E7F7EE;color:#186c3f;border-left:4px solid var(--green)}
-
-/* AUTH */
-.auth-wrap{max-width:460px;margin:0 auto}
-.auth-card{background:#fff;border-radius:var(--radius);padding:36px;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
-.auth-tabs{display:flex;gap:4px;background:var(--light);padding:4px;border-radius:10px;margin-bottom:26px}
-.auth-tabs button{flex:1;padding:9px;border-radius:7px;font-size:14px;font-weight:600;color:var(--muted)}
-.auth-tabs button.active{background:#fff;color:var(--navy);box-shadow:var(--shadow)}
-
-/* BREADCRUMB */
-.crumbs{font-size:13px;color:var(--muted);margin-bottom:16px}
-.crumbs a{color:var(--muted)}
-.crumbs a:hover{color:var(--blue)}
-.crumbs span{color:var(--text);font-weight:500}
-
-/* COURSE LIST */
-.level-block{margin-bottom:36px}
-.level-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--border)}
-.level-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:18px;flex-shrink:0}
-.level-info h3{font-size:18px;font-weight:700;color:var(--navy)}
-.level-info p{font-size:13px;color:var(--muted)}
-.course-card{cursor:pointer;position:relative}
-.course-card .progress-bar{height:6px;background:var(--light);border-radius:3px;margin-top:14px;overflow:hidden}
-.course-card .progress-bar>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .3s}
-
-/* LESSON */
-.lesson-content{background:#fff;border-radius:var(--radius);padding:32px;border:1px solid var(--border);box-shadow:var(--shadow)}
-.lesson-content h2{font-size:22px;color:var(--navy);margin-bottom:16px}
-.lesson-content p{font-size:15px;color:var(--graphite);margin-bottom:14px;line-height:1.7}
-.lesson-points{background:var(--bg);border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0;list-style:none}
-.lesson-points li{padding:6px 0 6px 24px;position:relative;font-size:14px;color:var(--graphite)}
-.lesson-points li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-.quiz-box{background:#F8FAFD;border:1px solid var(--border);border-radius:var(--radius-sm);padding:22px;margin-top:22px}
-.quiz-box h3{font-size:15px;color:var(--navy);margin-bottom:14px}
-.quiz-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;border:1px solid var(--border);background:#fff;margin-bottom:8px;cursor:pointer;transition:all .12s;font-size:14px}
-.quiz-opt:hover{border-color:var(--blue);background:#F0F6FD}
-.quiz-opt.correct{border-color:var(--green);background:#E7F7EE}
-.quiz-opt.wrong{border-color:var(--red);background:#FDECEC}
-.quiz-opt input{margin:0}
-.quiz-feedback{margin-top:14px;padding:12px;border-radius:9px;font-size:13px;display:none}
-.quiz-feedback.show{display:block}
-.quiz-feedback.ok{background:#E7F7EE;color:#186c3f;border-left:3px solid var(--green)}
-.quiz-feedback.err{background:#FDECEC;color:#a12c2c;border-left:3px solid var(--red)}
-
-/* GUIDES */
-.guide-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0;background:var(--bg);padding:16px;border-radius:var(--radius-sm)}
-.guide-meta div small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:3px}
-.guide-meta div b{font-size:14px;color:var(--navy)}
-.steps{list-style:none;counter-reset:s;margin:16px 0}
-.steps li{position:relative;padding:12px 0 12px 46px;border-bottom:1px dashed var(--border);counter-increment:s;font-size:14px;color:var(--graphite);line-height:1.6}
-.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-.steps li:last-child{border-bottom:none}
-
-/* SYMPTOMS */
-.symptom-item{padding:14px 18px;border-left:4px solid var(--border);background:#fff;border-radius:10px;margin-bottom:10px;cursor:pointer;transition:all .12s;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.symptom-item:hover{border-left-color:var(--blue);background:#F8FAFD}
-.sev-info{border-left-color:var(--blue)!important}
-.sev-attention{border-left-color:var(--yellow)!important}
-.sev-urgent{border-left-color:var(--red)!important}
-
-/* GLOSSARY */
-.glossary-search{margin-bottom:22px;max-width:520px}
-.term-card{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--border);box-shadow:var(--shadow)}
-.term-card h3{font-size:17px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.term-section{margin-bottom:10px}
-.term-section small{display:block;font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
-.term-section p{font-size:13px;color:var(--graphite)}
-
-/* LAB */
-.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.lab-sys{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all .15s}
-.lab-sys:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
-.lab-sys .ico{font-size:32px;margin-bottom:10px;display:block}
-.lab-sys b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
-.lab-sys small{color:var(--muted);font-size:12px}
-.lab-view{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);margin-top:22px}
-.lab-view .svg-wrap{background:var(--bg);border-radius:var(--radius-sm);padding:20px;margin-bottom:18px;display:grid;place-items:center}
-
-/* PROFILE */
-.profile-header{background:linear-gradient(135deg,var(--navy),#1a2b42);color:#fff;padding:32px;border-radius:var(--radius);display:flex;align-items:center;gap:22px;margin-bottom:28px;flex-wrap:wrap}
-.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:28px;font-weight:800;flex-shrink:0}
-.profile-header h2{font-size:22px;margin-bottom:2px}
-.profile-header p{color:#C6D0DC;font-size:14px}
-.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
-.stat-card{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid var(--border)}
-.stat-card .v{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:2px}
-.stat-card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
-.achievement{background:#fff;border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px}
-.achievement.locked{opacity:.45;filter:grayscale(1)}
-.achievement .ico{font-size:30px}
-.achievement b{font-size:14px;color:var(--navy);display:block}
-.achievement small{color:var(--muted);font-size:12px}
-
-/* ASSISTANT */
-.chat{background:#fff;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:560px}
-.chat-log{flex:1;overflow-y:auto;padding:20px;background:var(--bg)}
-.msg{max-width:85%;margin-bottom:14px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
-.msg.user{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.msg.bot{background:#fff;color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
-.msg.bot small{display:block;color:var(--muted);font-size:11px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
-.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);background:#fff}
-.chat-input input{flex:1;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px}
-.chat-input input:focus{outline:none;border-color:var(--blue)}
-.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.suggest button{font-size:12px;padding:6px 12px;border-radius:20px;background:var(--light);color:var(--graphite);border:1px solid var(--border)}
-.suggest button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* VEHICLE */
-.vehicle-card{background:#fff;border-radius:var(--radius);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.vehicle-info h4{font-size:16px;color:var(--navy);margin-bottom:4px}
-.vehicle-info p{font-size:13px;color:var(--muted)}
-.vehicle-icon{width:52px;height:52px;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:24px;flex-shrink:0}
-.v-detail-head{background:linear-gradient(135deg,var(--navy),#1a2b42);color:#fff;padding:28px;border-radius:var(--radius);margin-bottom:22px}
-.v-detail-head h1{font-size:24px;margin-bottom:4px}
-.v-detail-head p{color:#C6D0DC;font-size:14px}
-.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
-.spec-item{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
-.spec-item small{display:block;color:#8CB8EE;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px}
-.spec-item b{font-size:14px}
-
-/* CALENDAR */
-.cal-item{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px;margin-bottom:10px;transition:all .12s}
-.cal-item.done{opacity:.55}
-.cal-item .check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;flex-shrink:0;cursor:pointer;transition:all .12s}
-.cal-item.done .check{background:var(--green);border-color:var(--green);color:#fff}
-.cal-item .check svg{width:12px;height:12px}
-.cal-info{flex:1}
-.cal-info b{font-size:14px;color:var(--navy);display:block}
-.cal-info small{font-size:12px;color:var(--muted)}
-
-/* ADMIN */
-.admin-tabs{display:flex;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--border)}
-.admin-tabs button{padding:10px 16px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.admin-tabs button.active{color:var(--blue);border-bottom-color:var(--blue)}
-
-/* FOOTER */
-.footer{background:var(--navy);color:#C6D0DC;padding:36px 0 24px;margin-top:auto;font-size:13px}
-.footer .container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
-.footer h4{color:#fff;font-size:14px;margin-bottom:12px}
-.footer a{color:#C6D0DC;display:block;padding:3px 0;font-size:13px}
-.footer a:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:24px;padding-top:16px;text-align:center;font-size:12px;color:#8A96A6}
-.footer .logo{margin-bottom:10px}
-
-/* UTIL */
-.text-muted{color:var(--muted)}
-.text-sm{font-size:13px}
-.mt-2{margin-top:8px}.mt-3{margin-top:16px}.mt-4{margin-top:24px}
-.mb-2{margin-bottom:8px}.mb-3{margin-bottom:16px}.mb-4{margin-bottom:24px}
-.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
-.gap-2{gap:8px}.gap-3{gap:16px}
-.empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.empty .ico{font-size:48px;margin-bottom:12px;opacity:.5}
-
-/* RESPONSIVE */
-@media (max-width:980px){
-  .footer .container{grid-t
+<script>
+(function(){
+  "use strict";
+  const $ = (selector) => document.querySelector(selector);
+  const KEY = "autocare_v2_data";
+  const defaults = {tasks:{},vehicle:null,services:[]};
+  function load(){
+    try { return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}; }
+    catch { return {...defaults}; }
+  }
+  let data = load();
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch{alert("Não foi possível salvar neste navegador.");} }
+  function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function updateStats(){
+    $("#doneCount").textContent=Object.values(data.tasks).filter(Boolean).length;
+    $("#vehicleCount").textContent=data.vehicle?1:0;
+  }
+  function renderTasks(){
+    document.querySelectorAll("[data-task]").forEach(input=>{
+      input.checked=!!data.tasks[input.dataset.task];
+      input.closest(".task").classList.toggle("done",input.checked);
+    });
+    updateStats();
+  }
+  document.querySelectorAll("[data-task]").forEach(input=>input.addEventListener("change",()=>{
+    data.tasks[input.dataset.task]=input.checked;save();renderTasks();
+  }));
+  $("#resetTasks").addEventListener("click",()=>{
+    if(!confirm("Deseja limpar as marcações do checklist?"))return;
+    data.tasks={};save();renderTasks();
+  });
+  const guideText={
+    pneus:["Pneus: o que observar","Faça apenas uma inspeção visual com o veículo estacionado. Procure cortes, bolhas, objetos presos e desgaste muito diferente entre os pneus. A pressão deve ser medida com os pneus frios, seguindo a etiqueta do veículo ou o manual. Se houver dano, desgaste acentuado ou dúvida, peça avaliação profissional. Não faça reparos improvisados."],
+    luzes:["Iluminação externa","Com o veículo parado em local seguro, peça a outra pessoa para ajudar a verificar faróis, lanternas, setas, luz de ré e luzes de freio. Se alguma lâmpada falhar, consulte o manual e procure assistência se não souber identificar o procedimento correto."],
+    visibilidade:["Palhetas e para-brisa","Observe se as palhetas estão ressecadas, rachadas ou deixando faixas no vidro. Mantenha o para-brisa limpo e use o produto indicado pelo fabricante no reservatório do lavador. Trincas no campo de visão precisam de avaliação especializada."],
+    manual:["Como usar o manual","Procure as seções de manutenção periódica, painel de instrumentos, pneus, fluidos e especificações. Anote os intervalos por tempo e quilometragem. Em caso de conflito entre dicas genéricas e o manual do seu modelo, siga a orientação oficial do fabricante."]
+  };
+  document.querySelectorAll("[data-guide]").forEach(button=>button.addEventListener("click",()=>{
+    const item=guideText[button.dataset.guide];if(!item)return;
+    const box=$("#guideDetail");box.classList.remove("hidden");
+    box.innerHTML="<h3 style='margin:0 0 7px;color:var(--ink)'>"+safe(item[0])+"</h3><p style='margin:0;color:var(--muted);font-size:13px'>"+safe(item[1])+"</p>";
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }));
+  function renderVehicle(){
+    const v=data.vehicle;
+    $("#vehicleDisplay").innerHTML=v
+      ? "<div class='card-top'><span class='iconbox'>🚘</span><span class='tag green'>Salvo neste dispositivo</span></div><h3>"+safe(v.brand)+" "+safe(v.model)+"</h3><p>"+(v.year?safe(v.year):"Ano não informado")+" · "+(v.km?safe(Number(v.km).toLocaleString("pt-BR"))+" km":"Quilometragem não informada")+"</p><button type='button' class='btn danger' id='removeVehicle' style='margin-top:14px'>Remover veículo</button>"
+      : "Você ainda não cadastrou um veículo.";
+    const remove=$("#removeVehicle");if(remove)remove.addEventListener("click",()=>{data.vehicle=null;save();renderVehicle();});
+    updateStats();
+  }
+  $("#vehicleForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    data.vehicle={brand:$("#vBrand").value.trim(),model:$("#vModel").value.trim(),year:$("#vYear").value,km:$("#vKm").value};
+    save();renderVehicle();event.target.reset();
+  });
+  function renderServices(){
+    const box=$("#serviceHistory");
+    if(!data.services.length){box.innerHTML="<p class='empty'>Nenhum serviço registrado ainda.</p>";return;}
+    box.innerHTML=data.services.slice().reverse().map((s,index)=>"<article class='task'><span class='iconbox'>🧾</span><div style='flex:1;min-width:0'><strong>"+safe(s.name)+"</strong><small>"+safe(s.date)+" · "+safe(Number(s.km).toLocaleString("pt-BR"))+" km</small>"+(s.notes?"<small>"+safe(s.notes)+"</small>":"")+"</div><button class='btn danger' type='button' data-remove-service='"+(data.services.length-1-index)+"' aria-label='Excluir registro'>×</button></article>").join("");
+    box.querySelectorAll("[data-remove-service]").forEach(button=>button.addEventListener("click",()=>{
+      data.services.splice(Number(button.dataset.removeService),1);save();renderServices();
+    }));
+  }
+  $("#serviceForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    data.services.push({date:$("#serviceDate").value,name:$("#serviceName").value.trim(),km:Number($("#serviceKm").value),notes:$("#serviceNotes").value.trim()});
+    save();renderServices();event.target.reset();
+  });
+  const menu=$("#menuBtn"),nav=$("#nav");
+  menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+  $("#year").textContent=new Date().getFullYear();
+  $("#serviceDate").value=new Date().toISOString().slice(0,10);
+  renderTasks();renderVehicle();renderServices();
+})();
+</script>
+</body>
+</html>
