@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUTOCARE — Cuide do seu carro com mais conhecimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- PDF.js via CDN (gratuito, sem API key) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+  --bg:#0B0F14; --bg2:#121922; --card:#18222D; --accent:#E6A23C;
+  --text:#F5F7FA; --text2:#9BA8B5; --border:#293541;
+  --green:#35B779; --red:#E05252;
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 2px 12px rgba(0,0,0,.25); --shadow-lg:0 8px 32px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:'Inter',sans-serif;font-size:15px}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;width:100%}
+
+/* HEADER */
+.header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header .container{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-family:'Space Grotesk';font-weight:700;font-size:20px}
+.logo:hover{text-decoration:none}
+.logo-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--accent);color:var(--bg);font-size:14px;font-weight:700}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--text2);padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;transition:all .15s}
+.nav a:hover,.nav a.active{background:rgba(230,162,60,.12);color:var(--accent);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:12px}
+.user-btn{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:500;transition:all .15s}
+.user-btn:hover{background:#1f2b38;text-decoration:none}
+.user-avatar{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:11px}
+.menu-toggle{display:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:14px;transition:all .15s;border:1px solid transparent;font-family:'Inter'}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{background:#f0b04f;text-decoration:none;color:var(--bg)}
+.btn-secondary{background:var(--card);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:#1f2b38;text-decoration:none;color:var(--text)}
+.btn-outline{background:transparent;color:var(--text2);border-color:var(--border)}
+.btn-outline:hover{background:var(--card);color:var(--text);text-decoration:none}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#c94545;text-decoration:none;color:#fff}
+.btn-ghost{background:transparent;color:var(--accent);padding:8px 12px}
+.btn-ghost:hover{background:rgba(230,162,60,.1);text-decoration:none}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* LAYOUT */
+.main{flex:1;padding:32px 0 60px}
+.section{margin-bottom:48px}
+.section-title{font-size:24px;color:var(--text);margin-bottom:6px}
+.section-subtitle{color:var(--text2);font-size:15px;margin-bottom:24px;max-width:640px}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);padding:22px;border:1px solid var(--border);transition:all .15s}
+.card.link:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);cursor:pointer;border-color:#3a4a5a}
+.card-title{font-size:16px;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card-desc{color:var(--text2);font-size:14px}
+.card-meta{display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--text2);flex-wrap:wrap}
+.card-meta span{display:flex;align-items:center;gap:4px}
+.card-icon{font-size:22px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--bg2) 0%,#1a2430 100%);border:1px solid var(--border);border-radius:20px;padding:52px 44px;position:relative;overflow:hidden;margin-bottom:40px}
+.hero::before{content:"";position:absolute;right:-100px;top:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(230,162,60,.15),transparent 70%)}
+.hero-content{position:relative;max-width:700px;z-index:1}
+.hero-badge{display:inline-block;background:rgba(230,162,60,.12);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.3px;margin-bottom:18px;border:1px solid rgba(230,162,60,.25)}
+.hero h1{font-size:clamp(28px,4.5vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--text)}
+.hero p{font-size:16px;color:var(--text2);margin-bottom:28px;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:rgba(36,119,212,.15);color:#5AA0E6}
+.badge-green{background:rgba(53,183,121,.15);color:var(--green)}
+.badge-yellow{background:rgba(230,162,60,.15);color:var(--accent)}
+.badge-red{background:rgba(224,82,82,.15);color:var(--red)}
+.badge-gray{background:rgba(155,168,181,.12);color:var(--text2)}
+
+/* FORMS */
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-control{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:14px;transition:all .15s}
+.form-control:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,162,60,.12)}
+.form-control::placeholder{color:#5a6a7a}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-hint{font-size:12px;color:var(--text2);margin-top:5px}
+.alert{padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.alert-info{background:rgba(36,119,212,.1);color:#8CB8EE;border-left:3px solid #2477D4}
+.alert-warn{background:rgba(230,162,60,.1);color:#d4a04a;border-left:3px solid var(--accent)}
+.alert-danger{background:rgba(224,82,82,.1);color:#e88;border-left:3px solid var(--red)}
+.alert-success{background:rgba(53,183,121,.1);color:#6dddaa;border-left:3px solid var(--green)}
+
+/* AUTH */
+.auth-wrap{max-width:440px;margin:0 auto}
+.auth-card{background:var(--card);border-radius:var(--radius);padding:36px;border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+
+/* BREADCRUMB */
+.crumbs{font-size:13px;color:var(--text2);margin-bottom:16px}
+.crumbs a{color:var(--text2)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{color:var(--text);font-weight:500}
+
+/* COURSE */
+.level-block{margin-bottom:36px}
+.level-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.level-num{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--card);color:var(--accent);font-weight:800;font-size:18px;flex-shrink:0;border:1px solid var(--border)}
+.level-info h3{font-size:17px;color:var(--text)}
+.level-info p{font-size:13px;color:var(--text2)}
+.course-card{cursor:pointer;position:relative}
+.course-card .progress-bar{height:4px;background:var(--border);border-radius:2px;margin-top:14px;overflow:hidden}
+.course-card .progress-bar>div{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+
+/* LESSON */
+.lesson-content{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid var(--border)}
+.lesson-content h2{font-size:22px;color:var(--text);margin-bottom:16px}
+.lesson-content p{font-size:15px;color:var(--text2);margin-bottom:14px;line-height:1.7}
+.lesson-points{background:var(--bg2);border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0;list-style:none}
+.lesson-points li{padding:6px 0 6px 24px;position:relative;font-size:14px;color:var(--text2)}
+.lesson-points li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.quiz-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:22px;margin-top:22px}
+.quiz-box h3{font-size:15px;color:var(--text);margin-bottom:14px}
+.quiz-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;border:1px solid var(--border);background:var(--card);margin-bottom:8px;cursor:pointer;transition:all .12s;font-size:14px;color:var(--text2)}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(230,162,60,.05)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(53,183,121,.1)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(224,82,82,.1)}
+.quiz-feedback{margin-top:14px;padding:12px;border-radius:9px;font-size:13px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:rgba(53,183,121,.1);color:#6dddaa;border-left:3px solid var(--green)}
+.quiz-feedback.err{background:rgba(224,82,82,.1);color:#e88;border-left:3px solid var(--red)}
+
+/* GUIDE */
+.guide-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0;background:var(--bg2);padding:16px;border-radius:var(--radius-sm)}
+.guide-meta div small{display:block;font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:3px}
+.guide-meta div b{font-size:14px;color:var(--text)}
+.steps{list-style:none;counter-reset:s;margin:16px 0}
+.steps li{position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--border);counter-increment:s;font-size:14px;color:var(--text2);line-height:1.6}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px}
+.steps li:last-child{border-bottom:none}
+
+/* SYMPTOMS */
+.symptom-item{padding:14px 18px;border-left:3px solid var(--border);background:var(--card);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:all .12s;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.symptom-item:hover{border-left-color:var(--accent);background:#1f2b38}
+.sev-info{border-left-color:#2477D4!important}
+.sev-attention{border-left-color:var(--accent)!important}
+.sev-urgent{border-left-color:var(--red)!important}
+
+/* GLOSSARY */
+.term-card{background:var(--card);border-radius:var(--radius);padding:22px;border:1px solid var(--border)}
+.term-card h3{font-size:17px;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.term-section{margin-bottom:10px}
+.term-section small{display:block;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.term-section p{font-size:13px;color:var(--text2)}
+
+/* LAB */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lab-sys{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all .15s}
+.lab-sys:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.lab-sys .ico{font-size:32px;margin-bottom:10px;display:block}
+.lab-sys b{display:block;font-size:14px;color:var(--text);margin-bottom:4px}
+.lab-sys small{color:var(--text2);font-size:12px}
+.lab-view{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid var(--border);margin-top:22px}
+.lab-view .svg-wrap{background:var(--bg2);border-radius:var(--radius-sm);padding:20px;margin-bottom:18px;display:grid;place-items:center}
+
+/* PROFILE */
+.profile-header{background:linear-gradient(135deg,var(--bg2),#1a2430);color:var(--text);padding:32px;border-radius:var(--radius);display:flex;align-items:center;gap:22px;margin-bottom:28px;flex-wrap:wrap;border:1px solid var(--border)}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:800;flex-shrink:0}
+.profile-header h2{font-size:22px;margin-bottom:2px}
+.profile-header p{color:var(--text2);font-size:14px}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:18px;border:1px solid var(--border)}
+.stat-card .v{font-size:24px;font-weight:800;color:var(--accent);margin-bottom:2px;font-family:'Space Grotesk'}
+.stat-card .l{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.achievement{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.achievement.locked{opacity:.35;filter:grayscale(1)}
+.achievement .ico{font-size:30px}
+.achievement b{font-size:14px;color:var(--text);display:block}
+.achievement small{color:var(--text2);font-size:12px}
+
+/* ASSISTANT */
+.chat{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;height:560px}
+.chat-log{flex:1;overflow-y:auto;padding:20px;background:var(--bg2)}
+.msg{max-width:85%;margin-bottom:14px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.msg.user{background:var(--accent);color:var(--bg);margin-left:auto;border-bottom-right-radius:4px}
+.msg.bot{background:var(--card);color:var(--text2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.bot small{display:block;color:var(--text2);font-size:11px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);opacity:.7}
+.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);background:var(--card)}
+.chat-input input{flex:1;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--bg2);color:var(--text)}
+.chat-input input:focus{outline:none;border-color:var(--accent)}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.suggest button{font-size:12px;padding:6px 12px;border-radius:20px;background:var(--card);color:var(--text2);border:1px solid var(--border)}
+.suggest button:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* VEHICLE */
+.vehicle-card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.vehicle-info h4{font-size:16px;color:var(--text);margin-bottom:4px}
+.vehicle-info p{font-size:13px;color:var(--text2)}
+.vehicle-icon{width:52px;height:52px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;font-size:24px;flex-shrink:0;border:1px solid var(--border)}
+.v-detail-head{background:linear-gradient(135deg,var(--bg2),#1a2430);color:var(--text);padding:28px;border-radius:var(--radius);margin-bottom:22px;border:1px solid var(--border)}
+.v-detail-head h1{font-size:24px;margin-bottom:4px}
+.v-detail-head p{color:var(--text2);font-size:14px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.spec-item{background:rgba(255,255,255,.04);border-radius:8px;padding:12px 14px;border:1px solid rgba(255,255,255,.06)}
+.spec-item small{display:block;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px}
+.spec-item b{font-size:14px}
+
+/* CALENDAR */
+.cal-item{background:var(--card);border-radius:10px;padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px;margin-bottom:8px;transition:all .12s}
+.cal-item.done{opacity:.5}
+.cal-item .check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;flex-shrink:0;cursor:pointer;transition:all .12s}
+.cal-item.done .check{background:var(--green);border-color:var(--green);color:#fff}
+.cal-item .check svg{width:12px;height:12px}
+.cal-info{flex:1}
+.cal-info b{font-size:14px;color:var(--text);display:block}
+.cal-info small{font-size:12px;color:var(--text2)}
+
+/* MANUAL / PDF */
+.manual-hero{background:linear-gradient(135deg,var(--bg2),#1a2430);padding:28px;border-radius:var(--radius);margin-bottom:22px;border:1px solid var(--border)}
+.manual-hero h1{font-size:24px;margin-bottom:4px}
+.manual-hero p{color:var(--text2);font-size:14px}
+.manual-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pdf-viewer-wrap{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.pdf-toolbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pdf-toolbar button{padding:6px 10px;border-radius:6px;background:var(--card);border:1px solid var(--border);color:var(--text2);font-size:13px;font-weight:500}
+.pdf-toolbar button:hover{background:#1f2b38;color:var(--text)}
+.pdf-toolbar .page-info{font-size:13px;color:var(--text2);margin:0 6px}
+.pdf-toolbar input[type="text"]{padding:6px 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;width:160px}
+.pdf-canvas-wrap{background:#2a2a2a;min-height:400px;display:flex;justify-content:center;padding:16px;overflow:auto;max-height:70vh}
+.pdf-canvas-wrap canvas{box-shadow:0 4px 20px rgba(0,0,0,.5);max-width:100%;height:auto}
+.pdf-empty{padding:60px 20px;text-align:center;color:var(--text2)}
+.pdf-empty .ico{font-size:48px;margin-bottom:12px;opacity:.5}
+
+/* ADMIN */
+.admin-tabs{display:flex;gap:4px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.admin-tabs button{padding:10px 16px;font-size:14px;font-weight:600;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.admin-tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);color:var(--text2);padding:40px 0 24px;margin-top:auto;font-size:13px}
+.footer .container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{color:var(--text);font-size:14px;margin-bottom:12px}
+.footer a{color:var(--text2);display:block;padding:3px 0;font-size:13px}
+.footer a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:24px;padding-top:16px;text-align:center;font-size:12px;color:#5a6a7a}
+.footer .logo{margin-bottom:10px}
+
+/* UTIL */
+.text-muted{color:var(--text2)}
+.text-sm{font-size:13px}
+.mt-2{margin-top:8px}.mt-3{margin-top:16px}.mt-4{margin-top:24px}
+.mb-2{margin-bottom:8px}.mb-3{margin-bottom:16px}.mb-4{margin-bottom:24px}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.gap-2{gap:8px}.gap-3{gap:16px}
+.empty{text-align:center;padding:60px 20px;color:var(--text2)}
+.empty .ico{font-size:48px;margin-bottom:12px;opacity:.4}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .footer .container{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .header .container{height:auto;padding:10px 16px;flex-wrap:wrap;gap:10px}
+  .menu-toggle{display:grid}
+  .nav{order:3;width:100%;flex-wrap:wrap;display:none;padding-top:6px}
+  .nav.open{display:flex}
+  .hero{padding:36px 24px;border-radius:16px}
+  .hero h1{font-size:28px}
+  .form-row{grid-template-columns:1fr}
+  .footer .container{grid-template-columns:1fr}
+  .section-title{font-size:20px}
+  .lesson-content{padding:22px}
+  .chat{height:auto}
+  .chat-log{height:400px}
+  .profile-header{flex-direction:column;text-align:center}
+  .pdf-toolbar{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="#/" class="logo" aria-label="AUTOCARE - início">
+      <span class="logo-mark">AC</span>
+      <span>AUTOCARE</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="mainNav">
+      <a href="#/" data-nav="/">Início</a>
+      <a href="#/veiculos" data-nav="/veiculos">Meu veículo</a>
+      <a href="#/manual" data-nav="/manual">Manual do veículo</a>
+      <a href="#/escola" data-nav="/escola">Aprenda</a>
+      <a href="#/calendario" data-nav="/calendario">Histórico</a>
+      <a href="#/sobre" data-nav="/sobre">Sobre</a>
+    </nav>
+    <div class="header-actions">
+      <div id="userArea"></div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="app"></main>
+
+<footer class="footer">
+  <div class="container">
+    <div>
+      <div class="logo">
+        <span class="logo-mark">AC</span>
+        <span>AUTOCARE</span>
+      </div>
+      <p style="margin-top:10px">Plataforma educacional para conhecer, cuidar e organizar a manutenção do seu veículo. Conteúdo original, sem substituir manuais oficiais ou diagnósticos profissionais.</p>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <a href="#/escola">Aprenda</a>
+      <a href="#/guias">Guias</a>
+      <a href="#/sintomas">Sintomas</a>
+      <a href="#/glossario">Glossário</a>
+    </div>
+    <div>
+      <h4>Veículo</h4>
+      <a href="#/veiculos">Minha garagem</a>
+      <a href="#/manual">Manual digital</a>
+      <a href="#/calendario">Histórico</a>
+      <a href="#/sobre">Sobre e fontes</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © AUTOCARE — Conteúdo educacional. Sempre consulte o manual oficial do fabricante. Não trabalhe sob veículo sustentado apenas por macaco.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   AUTOCARE 2.0 — Dados em localStorage, arquivo único, Render-ready
+   ============================================================ */
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' }); } catch { return ''; } };
+const simpleHash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h << 5) - h + s.charCodeAt(i) | 0; return 'h' + Math.abs(h).toString(36); };
+
+/* ---------- STORAGE ---------- */
+const DB = {
+  get(k, d) { try { const v = localStorage.getItem('ac2_' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('ac2_' + k, JSON.stringify(v)); } catch(e){ console.warn('Storage cheio?', e); alert('Armazenamento local cheio. Remova PDFs antigos ou dados para continuar.'); } },
+  del(k) { localStorage.removeItem('ac2_' + k); }
+};
+
+/* ============================================================
+   CONTEÚDO (preservado da versão anterior)
+   ============================================================ */
+const LEVELS = [
+  { id:1, name:'Conhecendo seu carro', desc:'Principais componentes, motor, painel, combustíveis e pneus.' },
+  { id:2, name:'Cuidados básicos', desc:'Inspeções visuais seguras, limpeza, palhetas e níveis.' },
+  { id:3, name:'Manutenção preventiva', desc:'Cronogramas, histórico, sinais de alerta e fluidos especificados.' },
+  { id:4, name:'Conhecimento técnico', desc:'Sistemas, eletrônica, injeção, híbridos e elétricos.' }
+];
+
+const COURSES = [
+  { id:'c101', level:1, icon:'🚗', title:'Principais componentes', desc:'Visão geral dos sistemas do automóvel.', content:'Um carro é formado por sistemas que trabalham juntos: motor, transmissão, suspensão, freios, direção, elétrica e eletrônica. Entender essa arquitetura ajuda a interpretar sintomas e conversar com profissionais.', points:['Motor gera força.','Transmissão adapta às rodas.','Freios, suspensão e direção garantem controle.'], quiz:{ q:'Qual sistema transmite movimento do motor às rodas?', opts:['Suspensão','Transmissão','Freios'], a:1, exp:'A transmissão conecta o motor às rodas, ajustando força e velocidade.' } },
+  { id:'c102', level:1, icon:'⚙️', title:'Funcionamento básico do motor', desc:'O ciclo de quatro tempos.', content:'Motores a gasolina, etanol e diesel são de combustão interna. Transformam energia química em mecânica em quatro tempos: admissão, compressão, combustão e escape. Pistões transmitem força ao virabrequim.', points:['Ciclo: admissão, compressão, combustão, escape.','Pistões e virabrequim convertem força em rotação.','Motor precisa de ar, combustível, compressão e ignição.'], quiz:{ q:'Quantos tempos tem o ciclo Otto?', opts:['2','3','4'], a:2, exp:'O ciclo Otto, típico de gasolina e etanol, tem quatro tempos.' } },
+  { id:'c103', level:1, icon:'📟', title:'Painel de instrumentos', desc:'Velocímetro, conta-giros, temperatura e luzes.', content:'O painel informa o estado do veículo: velocímetro, RPM, combustível, temperatura e luzes de advertência. Luzes verdes/azuis indicam função ativa; amarelas, atenção; vermelhas, situação grave que exige parada segura.', points:['Verde/azul: função normal.','Amarelo: atenção.','Vermelho: pare em local seguro.'], quiz:{ q:'O que fazer com luz vermelha acesa?', opts:['Continuar','Parar em local seguro','Ignorar'], a:1, exp:'Luz vermelha indica risco — pare em local seguro e procure assistência.' } },
+  { id:'c104', level:1, icon:'⛽', title:'Tipos de combustível', desc:'Gasolina, etanol, diesel e flex.', content:'No Brasil: gasolina, etanol e diesel. Motores flex aceitam gasolina e etanol. Diesel é usado em ignição por compressão. Nunca abasteça com combustível diferente do especificado no manual.', points:['Flex: gasolina e etanol.','Diesel: ignição por compressão.','Use o combustível especificado.'], quiz:{ q:'Qual combustível usa ignição por compressão?', opts:['Gasolina','Etanol','Diesel'], a:2, exp:'O diesel inflama pela alta compressão, sem vela.' } },
+  { id:'c105', level:1, icon:'🛞', title:'Pneus e rodas', desc:'Pressão, desgaste e segurança.', content:'A pressão correta está na etiqueta da porta ou no manual — não no flanco. Calibre com pneus frios. O TWI indica o limite legal de 1,6 mm. Desgaste irregular indica problemas de pressão, alinhamento ou suspensão.', points:['Pressão no manual/etiqueta.','Calibre com pneus frios.','TWI = limite legal de 1,6 mm.'], quiz:{ q:'Onde consultar a pressão correta?', opts:['Flanco do pneu','Etiqueta da porta ou manual','Posto de gasolina'], a:1, exp:'A etiqueta do veículo ou o manual trazem a pressão recomendada.' } },
+  { id:'c201', level:2, icon:'👁️', title:'Inspeção visual dos pneus', desc:'Identificar desgaste e objetos.', content:'Observe a banda de rodagem: desgaste uniforme é o esperado. Centro gasto = pressão alta; laterais = pressão baixa; um lado = alinhamento. Bolhas e trincas exigem substituição imediata.', points:['Desgaste uniforme é normal.','Irregular indica problema.','Bolhas/trincas = troca imediata.'], quiz:{ q:'Bolha no pneu exige:', opts:['Continuar usando','Substituição imediata','Calibrar'], a:1, exp:'Bolhas indicam risco de estouro — substitua imediatamente.' } },
+  { id:'c202', level:2, icon:'💡', title:'Verificação externa das luzes', desc:'Faróis, lanternas, setas e freio.', content:'Verifique todas as luzes externas periodicamente. Luz queimada é infração e compromete segurança. Substituição de lâmpadas é simples; recorrência indica problema elétrico.', points:['Verifique todas as luzes.','Queimada é infração.','Recorrência = problema elétrico.'], quiz:{ q:'Luz queimada é infração?', opts:['Sim','Não','Só à noite'], a:0, exp:'Circular com luz queimada é infração prevista no CTB.' } },
+  { id:'c203', level:2, icon:'🧼', title:'Limpeza e conservação', desc:'Cuidados que preservam o veículo.', content:'Lavagem regular com produtos adequados preserva pintura e plásticos. Não direcione jato de alta pressão a componentes elétricos. Ceras protegem contra UV.', points:['Lavagem regular preserva.','Evite jato em componentes elétricos.','Produtos abrasivos danificam.'], quiz:{ q:'Onde NÃO usar jato de alta pressão?', opts:['Rodas','Lataria','Componentes elétricos'], a:2, exp:'Jato em componentes elétricos pode causar curtos.' } },
+  { id:'c204', level:2, icon:'💦', title:'Verificação visual de vazamentos', desc:'Reconhecer manchas sob o veículo.', content:'Observe o chão: óleo (marrom/escuro), arrefecimento (verde/rosa/laranja), combustível (odor forte), freio (amarelado). Água limpa do ar-condicionado é normal. Vazamentos de combustível ou freio exigem verificação imediata.', points:['Cor e cheiro identificam o fluido.','Água do A/C é normal.','Combustível/freio = atenção imediata.'], quiz:{ q:'Vazamento de combustível exige:', opts:['Ignorar','Verificação imediata','Esperar a próxima revisão'], a:1, exp:'Combustível é risco de incêndio — verifique imediatamente.' } },
+  { id:'c205', level:2, icon:'🌧️', title:'Para-brisa e palhetas', desc:'Visibilidade em dia.', content:'Palhetas ressecadas deixam marcas e reduzem visibilidade. Troque quando deixarem falhas. Verifique o nível do reservatório do lavador com água e aditivo adequado. Não use detergente caseiro.', points:['Palhetas ressecadas = troca.','Use aditivo adequado.','Não use detergente caseiro.'], quiz:{ q:'Quando trocar as palhetas?', opts:['Nunca','Quando deixarem falhas','A cada 10 anos'], a:1, exp:'Palhetas que deixam falhas comprometem a visibilidade.' } },
+  { id:'c206', level:2, icon:'📖', title:'Consulta aos níveis conforme o manual', desc:'O manual é a fonte confiável.', content:'O manual do proprietário traz especificações do seu modelo: fluidos, capacidades, pressões e intervalos. A AUTOCARE não substitui o manual. Em caso de divergência, prevaleça o documento oficial.', points:['Manual é a fonte principal.','Especificações variam por modelo.','Divergência: prevaleça o manual.'], quiz:{ q:'Fonte mais confiável para especificações?', opts:['Fóruns','Manual do proprietário','Vídeos'], a:1, exp:'O manual oficial do fabricante é a fonte mais confiável.' } },
+  { id:'c301', level:3, icon:'🗓️', title:'Cronograma de revisões', desc:'Entender os intervalos do fabricante.', content:'O cronograma de revisões está no manual e define quando cada item deve ser verificado ou trocado. Respeitar os intervalos preserva a garantia e evita falhas. A AUTOCARE não infere intervalos sem fonte confirmada.', points:['Cronograma no manual.','Respeitar preserva garantia.','Não invente intervalos.'], quiz:{ q:'Onde está o cronograma oficial?', opts:['No manual','Em qualquer site','No para-brisa'], a:0, exp:'O cronograma oficial está no manual do proprietário.' } },
+  { id:'c302', level:3, icon:'📊', title:'Interpretar o histórico', desc:'Organizar serviços e identificar padrões.', content:'Um histórico organizado mostra o que foi feito, quando e em qual quilometragem. Isso ajuda a planejar os próximos serviços e valoriza o veículo em uma revenda.', points:['Registre data e km.','Histórico valoriza o veículo.','Ajuda a planejar o próximo serviço.'], quiz:{ q:'O que um bom histórico ajuda?', opts:['Nada','Planejar e valorizar','Só ocupar espaço'], a:1, exp:'Histórico organizado ajuda no planejamento e na revenda.' } },
+  { id:'c303', level:3, icon:'⚠️', title:'Sinais que exigem avaliação profissional', desc:'Quando parar e procurar ajuda.', content:'Luz vermelha acesa, superaquecimento, ruído de freio, vibração intensa, fumaça anormal e perda de potência exigem avaliação. Não continue dirigindo com sinais críticos.', points:['Luz vermelha = pare.','Fumaça anormal = avalie.','Perda de potência = atenção.'], quiz:{ q:'Luz vermelha acesa exige:', opts:['Continuar','Parar em local seguro','Acelerar'], a:1, exp:'Luz vermelha indica risco imediato — pare em local seguro.' } },
+  { id:'c304', level:3, icon:'🔧', title:'Função dos principais componentes', desc:'Para que serve cada sistema.', content:'Conhecer a função dos componentes ajuda a entender sintomas: filtros protegem sistemas; correias sincronizam; fluidos lubrificam e resfriam; sensores informam a central.', points:['Cada componente tem função.','Filtros protegem.','Fluidos lubrificam e resfriam.'], quiz:{ q:'O que o filtro de óleo faz?', opts:['Resfria o motor','Retém partículas do óleo','Aumenta a potência'], a:1, exp:'O filtro de óleo retém partículas que circulam com o lubrificante.' } },
+  { id:'c305', level:3, icon:'🧪', title:'Importância de peças e fluidos especificados', desc:'Por que seguir a especificação.', content:'Usar fluidos e peças fora da especificação pode causar desgaste prematuro, perda de garantia e falhas. A especificação está no manual do proprietário.', points:['Siga a especificação.','Fora da especificação = risco.','Manual define o correto.'], quiz:{ q:'Fluido fora da especificação pode:', opts:['Melhorar tudo','Causar danos e perder garantia','Não ter efeito'], a:1, exp:'Fluido incorreto pode danificar componentes e anular a garantia.' } },
+  { id:'c401', level:4, icon:'💉', title:'Sistemas de injeção', desc:'Como a ECU controla a mistura.', content:'A injeção eletrônica controla combustível e ignição via ECU, com base em sensores. Falhas causam luz acesa, perda de potência e consumo elevado. Diagnóstico exige scanner.', points:['ECU controla mistura e ignição.','Sensores informam a central.','Diagnóstico exige scanner.'], quiz:{ q:'Quem controla a injeção?', opts:['ECU','Alternador','Radiador'], a:0, exp:'A ECU (Engine Control Unit) gerencia injeção e ignição.' } },
+  { id:'c402', level:4, icon:'🔌', title:'Eletrônica automotiva', desc:'Sensores, atuadores e módulos.', content:'Sensores convertem grandezas em sinais elétricos; atuadores executam ações; módulos se comunicam por redes CAN/LIN. Diagnóstico exige equipamento e procedimento adequados.', points:['Sensores informam.','Atuadores executam.','Módulos se comunicam por redes.'], quiz:{ q:'Bicos injetores são:', opts:['Sensores','Atuadores','Módulos'], a:1, exp:'Bicos executam a ação de pulverizar combustível — são atuadores.' } },
+  { id:'c403', level:4, icon:'🔋', title:'Tecnologias híbridas e elétricas', desc:'Alta tensão exige profissional.', content:'Veículos híbridos e elétricos têm sistemas de alta tensão (centenas de volts). Intervenções exigem treinamento e equipamento específicos. A AUTOCARE não orienta procedimentos em alta tensão.', points:['Alta tensão exige profissional.','Não improvise.','Segurança em primeiro lugar.'], quiz:{ q:'Quem pode intervir em alta tensão?', opts:['Qualquer pessoa','Profissional treinado','Iniciante'], a:1, exp:'Alta tensão exige profissional com treinamento e equipamento específicos.' } }
+];
+
+const GUIDES = [
+  { id:'g1', title:'Como verificar o nível do óleo', icon:'🛢️', difficulty:'Fácil', time:'5 min', objective:'Confirmar nível e condição do óleo com segurança.', tools:['Pano limpo','Vareta do veículo'], safety:['Motor frio e carro nivelado.','Cuidado com partes quentes.'], steps:['Estacione em piso plano e desligue o motor.','Aguarde alguns minutos.','Retire a vareta, limpe e observe mín./máx.','Reintroduza, retire e leia o nível.','Óleo escuro/leitoso/partículas: verifique com profissional.'], errors:['Verificar com motor quente.','Local inclinado.','Completar sem a especificação correta.'], whenPro:['Nível abaixo do mínimo com frequência.','Óleo leitoso.','Partículas metálicas.'], sources:'Práticas gerais. Consulte o manual do seu veículo.' },
+  { id:'g2', title:'Como conferir o arrefecimento', icon:'💧', difficulty:'Fácil', time:'5 min', objective:'Verificar nível com segurança.', tools:['Pano','Lanterna'], safety:['NUNCA abra com motor quente.','Aguarde esfriar completamente.'], steps:['Desligue e aguarde esfriar.','Localize o reservatório de expansão.','Verifique nível entre mín. e máx.','Observe a cor.','Complete com o líquido especificado.'], errors:['Abrir quente.','Usar água.','Misturar tipos.'], whenPro:['Nível caindo.','Borras ou óleo no líquido.','Superaquecimento.'], sources:'Práticas gerais. Siga o manual.' },
+  { id:'g3', title:'Como calibrar os pneus', icon:'🛞', difficulty:'Fácil', time:'10 min', objective:'Ajustar pressão conforme o fabricante.', tools:['Calibrador','Etiqueta do veículo'], safety:['Pneus frios.','Não confunda recomendada com máxima.'], steps:['Consulte a etiqueta da porta.','Com pneus frios, remova a tampa da válvula.','Meça e ajuste até o valor recomendado.','Recoloque as tampas.','Repita em todos, incluindo estepe.'], errors:['Usar pressão máxima.','Calibrar quente.','Ignorar estepe.'], whenPro:['Perda recorrente.','Dificuldade de leitura.'], sources:'Etiqueta do veículo é a fonte correta.' },
+  { id:'g4', title:'Como verificar as luzes externas', icon:'💡', difficulty:'Fácil', time:'10 min', objective:'Assegurar funcionamento de todas as luzes.', tools:['Ajudante (opcional)'], safety:['Veículo parado.','Evite lâmpadas quentes.'], steps:['Acione farol baixo e alto.','Teste setas dianteiras e traseiras.','Verifique luz de freio com ajuda.','Teste luz de ré.','Verifique luz de placa.'], errors:['Esquecer setas.','Não testar freio.','Ignorar placa.'], whenPro:['Substituição simples não resolve.','Problema recorrente.'], sources:'Verificação básica.' },
+  { id:'g5', title:'Como identificar desgaste nos pneus', icon:'👁️', difficulty:'Fácil', time:'10 min', objective:'Avaliar condição e padrão de desgaste.', tools:['Lanterna'], safety:['Veículo parado.'], steps:['Observe a banda em toda a largura.','Verifique o TWI (limite 1,6 mm).','Centro gasto = pressão alta.','Laterais gastas = pressão baixa.','Um lado gasto = alinhamento.','Procure bolhas e cortes.'], errors:['Ignorar desgaste irregular.','Usar abaixo do TWI.','Rodar com bolhas.'], whenPro:['Desgaste irregular acentuado.','Bolhas/cortes.','Abaixo do limite.'], sources:'Avaliação visual.' },
+  { id:'g6', title:'Como verificar a bateria', icon:'🔋', difficulty:'Fácil', time:'10 min', objective:'Inspecionar terminais e sinais de bateria fraca.', tools:['Pano','Óculos de proteção'], safety:['Bateria contém ácido.','Evite ferramentas metálicas sobre terminais.'], steps:['Desligue motor e acessórios.','Inspecione terminais.','Verifique fixação.','Observe partida e luzes.'], errors:['Usar chave sobre a bateria.','Ignorar corrosão.','Trocar sem testar alternador.'], whenPro:['Bateria com mais de 3-4 anos.','Partida lenta recorrente.'], sources:'Práticas gerais.' },
+  { id:'g7', title:'Como consultar o manual do veículo', icon:'📖', difficulty:'Fácil', time:'5 min', objective:'Localizar informações confiáveis.', tools:['Manual impresso ou digital'], safety:['Priorize o manual oficial.'], steps:['Localize o índice.','Identifique modelo e ano.','Consulte as seções relevantes.','Anote as informações.'], errors:['Usar manual de outro modelo.','Confiar em fóruns.'], whenPro:['Dúvidas específicas — concessionária.'], sources:'Manual oficial do fabricante.' },
+  { id:'g8', title:'Como reconhecer sinais no motor', icon:'⚠️', difficulty:'Média', time:'15 min', objective:'Identificar sinais visuais e sonoros.', tools:['Atenção','Lanterna'], safety:['Não faça verificações com motor em movimento.'], steps:['Observe luzes do painel.','Ouça ruídos anormais.','Observe fumaça no escapamento.','Verifique vazamentos.','Registre sintomas para o profissional.'], errors:['Ignorar luzes.','Continuar com luz vermelha.','Tentar resolver sem diagnóstico.'], whenPro:['Luz vermelha.','Fumaça excessiva.','Batidas ou perda de potência.'], sources:'Conteúdo educacional.' }
+];
+
+const SYMPTOMS = [
+  { id:'s1', cat:'Motor', name:'Dificuldade para ligar', severity:'attention', causes:['Bateria fraca','Motor de partida','Ignição','Filtro de combustível','Sensor de rotação'], components:['Bateria','Motor de partida','Velas','Bobinas','Filtro'], checks:['Luzes fracas = bateria.','Clique rápido = bateria/partida.','Há combustível?'], urgency:'Avaliação se recorrente.' },
+  { id:'s2', cat:'Motor', name:'Luz do motor acesa', severity:'attention', causes:['Sensor','Mistura pobre/rica','Falha de ignição','Emissões'], components:['Sonda lambda','MAP','Bobinas','Injetores'], checks:['Fixa ou piscando?','Piscando = mais grave.','Há perda de potência?'], urgency:'Se piscar, procure imediatamente.' },
+  { id:'s3', cat:'Motor', name:'Superaquecimento', severity:'urgent', causes:['Baixo arrefecimento','Termostática','Bomba','Ventilador','Mangueira'], components:['Radiador','Bomba','Termostática','Ventilador'], checks:['Pare em local seguro.','NÃO abra quente.','Aguarde esfriar.'], urgency:'URGENTE — pare e procure assistência.' },
+  { id:'s4', cat:'Suspensão', name:'Barulho na suspensão', severity:'attention', causes:['Amortecedores','Buchas','Bandejas','Rolamentos'], components:['Amortecedores','Buchas','Bandejas'], checks:['Em que situação ocorre?','Desgaste irregular nos pneus?'], urgency:'Avaliação recomendada.' },
+  { id:'s5', cat:'Direção', name:'Vibração no volante', severity:'attention', causes:['Desbalanceamento','Pneus deformados','Alinhamento','Folga'], components:['Rodas','Pneus','Terminais'], checks:['Em que velocidade?','Ao frear?'], urgency:'Avaliação se recorrente.' },
+  { id:'s6', cat:'Freios', name:'Ruído ao frear', severity:'attention', causes:['Pastilhas gastas','Discos riscados','Sujeira'], components:['Pastilhas','Discos','Pinças'], checks:['Constante ou só ao frear?','Vibração no pedal?'], urgency:'Procure profissional se perder eficiência.' },
+  { id:'s7', cat:'Freios', name:'Pedal esponjoso', severity:'urgent', causes:['Ar no sistema','Vazamento','Cilindro mestre'], components:['Cilindro mestre','Linhas','Fluido'], checks:['NÃO continue dirigindo.','Vazamento sob o carro?'], urgency:'URGENTE — interrompa o uso.' },
+  { id:'s8', cat:'Câmbio', name:'Trancos ao trocar marcha', severity:'attention', causes:['Fluido baixo','Embreagem','Solenoides'], components:['Embreagem','Fluido','Solenoides'], checks:['Em marchas específicas?','A frio ou quente?'], urgency:'Avaliação recomendada.' },
+  { id:'s9', cat:'Elétrica', name:'Bateria descarregando', severity:'attention', causes:['Bateria no fim','Alternador','Consumo parasita'], components:['Bateria','Alternador','Terminais'], checks:['Terminais limpos?','Luzes fracas?'], urgency:'Avaliação recomendada.' },
+  { id:'s10', cat:'Ar-condicionado', name:'Não esfria', severity:'info', causes:['Baixa carga','Filtro de cabine','Compressor','Vazamento'], components:['Compressor','Filtro','Condensador'], checks:['Filtro limpo?','Compressor liga?'], urgency:'Avaliação para gás/compressor.' },
+  { id:'s11', cat:'Arrefecimento', name:'Perda de líquido', severity:'attention', causes:['Mangueira','Radiador','Junta do cabeçote'], components:['Mangueiras','Radiador','Reservatório'], checks:['Manchas sob o carro?','Cor e cheiro?'], urgency:'Avaliação recomendada.' },
+  { id:'s12', cat:'Motor', name:'Consumo elevado', severity:'info', causes:['Pneus','Filtros','Sonda lambda','Hábitos'], components:['Pneus','Filtros','Sonda'], checks:['Pressão dos pneus?','Filtros em dia?'], urgency:'Avaliação se persistente.' }
+];
+
+const GLOSSARY = [
+  { term:'ECU', simple:'O "cérebro" do motor.', tech:'Engine Control Unit — processa sensores e comanda atuadores.', ex:'Luz de injeção pode indicar código registrado na ECU.' },
+  { term:'OBD2', simple:'Sistema de diagnóstico a bordo.', tech:'On-Board Diagnostics II — padrão de conector e códigos.', ex:'Scanner OBD2 lê códigos como P0300.' },
+  { term:'ABS', simple:'Evita travamento das rodas.', tech:'Anti-lock Braking System — modula pressão de freio.', ex:'Permite esterçar em frenagem de emergência.' },
+  { term:'RPM', simple:'Rotação do motor por minuto.', tech:'Revolutions Per Minute — medida no virabrequim.', ex:'Marcha lenta típica: 700–900 RPM.' },
+  { term:'Torque', simple:'Força de giro do motor.', tech:'Momento de força aplicado ao virabrequim.', ex:'Diesel tem alto torque em baixa rotação.' },
+  { term:'Turbo', simple:'Usa escape para aumentar potência.', tech:'Turbocompressor — compressor movido por gases de escape.', ex:'Turbo tem lag até a turbina girar.' },
+  { term:'Intercooler', simple:'Resfria o ar do turbo.', tech:'Trocador de calor que aumenta densidade do ar.', ex:'Pode ser ar-ar ou ar-água.' },
+  { term:'Injeção direta', simple:'Combustível injetado no cilindro.', tech:'Bico pulveriza diretamente na câmara.', ex:'Maior eficiência em baixa carga.' },
+  { term:'CVT', simple:'Transmissão de variação contínua.', tech:'Polias e correia/corrente para relação variável.', ex:'Mantém rotação econômica.' },
+  { term:'Sonda lambda', simple:'Mede oxigênio no escape.', tech:'Sensor que informa proporção de O2 à ECU.', ex:'Falha causa consumo elevado.' },
+  { term:'Catalisador', simple:'Reduz poluição do escape.', tech:'Converte CO, HC e NOx em substâncias menos nocivas.', ex:'Remoção é ilegal.' },
+  { term:'Correia dentada', simple:'Sincroniza o motor.', tech:'Sincroniza virabrequim e comando de válvulas.', ex:'Rompimento causa danos graves.' }
+];
+
+const LAB_SYSTEMS = [
+  { id:'lab1', icon:'⚙️', name:'Motor em corte', desc:'Componentes internos e relação.', svg:`<svg viewBox="0 0 320 220" width="100%"><rect x="60" y="60" width="200" height="100" rx="8" fill="#18222D" stroke="#E6A23C" stroke-width="2"/><rect x="90" y="75" width="40" height="70" fill="#0B0F14" stroke="#293541"/><rect x="140" y="75" width="40" height="70" fill="#0B0F14" stroke="#293541"/><rect x="190" y="75" width="40" height="70" fill="#0B0F14" stroke="#293541"/><text x="160" y="50" text-anchor="middle" font-family="Space Grotesk" font-size="13" fill="#F5F7FA" font-weight="600">Cilindros + Cabeçote</text><line x1="160" y1="175" x2="160" y2="200" stroke="#E6A23C" stroke-width="3"/><text x="160" y="216" text-anchor="middle" font-family="Inter" font-size="11" fill="#9BA8B5">Virabrequim</text></svg>`, parts:['Cilindros: onde os pistões deslizam.','Cabeçote: válvulas e velas.','Virabrequim: converte força em rotação.'] },
+  { id:'lab2', icon:'🔄', name:'Transmissão', desc:'Força do motor às rodas.', svg:`<svg viewBox="0 0 320 220" width="100%"><circle cx="80" cy="110" r="40" fill="#E6A23C" opacity=".15" stroke="#E6A23C" stroke-width="2"/><circle cx="80" cy="110" r="12" fill="#E6A23C"/><circle cx="220" cy="110" r="60" fill="#35B779" opacity=".15" stroke="#35B779" stroke-width="2"/><circle cx="220" cy="110" r="16" fill="#35B779"/><text x="80" y="170" text-anchor="middle" font-family="Inter" font-size="11" fill="#9BA8B5">Motor</text><text x="220" y="190" text-anchor="middle" font-family="Inter" font-size="11" fill="#9BA8B5">Rodas</text></svg>`, parts:['Câmbio adapta rotação e torque.','Diferencial distribui entre rodas.','Semieixos transmitem movimento.'] },
+  { id:'lab3', icon:'🔩', name:'Suspensão', desc:'Absorção de irregularidades.', svg:`<svg viewBox="0 0 320 220" width="100%"><rect x="150" y="30" width="20" height="90" fill="#18222D" stroke="#293541"/><path d="M150 120 L155 130 L165 130 L170 140 L155 140 L150 150 L165 150 L170 160 L150 160 L150 170" fill="none" stroke="#E6A23C" stroke-width="2"/><rect x="40" y="170" width="240" height="12" fill="#293541"/><circle cx="80" cy="196" r="16" fill="#293541"/><circle cx="240" cy="196" r="16" fill="#293541"/></svg>`, parts:['Molas absorvem impacto.','Amortecedores controlam oscilação.','Bandejas mantêm geometria.'] },
+  { id:'lab4', icon:'🛑', name:'Freios', desc:'Desaceleração do veículo.', svg:`<svg viewBox="0 0 320 220" width="100%"><circle cx="160" cy="110" r="70" fill="#18222D" stroke="#293541" stroke-width="2"/><circle cx="160" cy="110" r="18" fill="#293541"/><rect x="220" y="85" width="30" height="50" rx="4" fill="#E05252" opacity=".8"/><text x="160" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#9BA8B5">Disco + Pinça</text></svg>`, parts:['Disco e pastilha geram atrito.','Pinça aplica pressão hidráulica.','Fluido transmite força.'] },
+  { id:'lab5', icon:'🌡️', name:'Arrefecimento', desc:'Temperatura ideal do motor.', svg:`<svg viewBox="0 0 320 220" width="100%"><rect x="60" y="70" width="80" height="80" fill="#E05252" opacity=".2" stroke="#E05252" stroke-width="2"/><text x="100" y="120" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#F5F7FA" font-weight="600">Motor</text><rect x="200" y="70" width="70" height="80" fill="#2477D4" opacity=".15" stroke="#2477D4" stroke-width="2"/><text x="235" y="120" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#F5F7FA" font-weight="600">Radiador</text><path d="M140 100 L200 100" stroke="#9BA8B5" stroke-width="2"/><path d="M200 130 L140 130" stroke="#9BA8B5" stroke-width="2"/></svg>`, parts:['Radiador dissipa calor.','Bomba circula o líquido.','Termostática controla o fluxo.'] },
+  { id:'lab6', icon:'💉', name:'Injeção eletrônica', desc:'ECU, sensores e atuadores.', svg:`<svg viewBox="0 0 320 220" width="100%"><rect x="110" y="30" width="100" height="50" rx="8" fill="#E6A23C" opacity=".15" stroke="#E6A23C" stroke-width="2"/><text x="160" y="60" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#F5F7FA" font-weight="600">ECU</text><path d="M160 80 L160 130" stroke="#9BA8B5" stroke-width="2" stroke-dasharray="4"/><rect x="60" y="130" width="60" height="30" rx="4" fill="#35B779" opacity=".2" stroke="#35B779"/><text x="90" y="150" text-anchor="middle" font-family="Inter" font-size="11" fill="#F5F7FA">Sensor</text><rect x="200" y="130" width="60" height="30" rx="4" fill="#E6A23C" opacity=".25" stroke="#E6A23C"/><text x="230" y="150" text-anchor="middle" font-family="Inter" font-size="11" fill="#F5F7FA">Atuador</text></svg>`, parts:['Sensores informam a ECU.','ECU processa e comanda.','Atuadores executam ações.'] }
+];
+
+const ACHIEVEMENTS = [
+  { id:'a1', ico:'🌱', name:'Primeiro passo', desc:'Concluiu a primeira aula', check:(p)=>p.lessonsDone>=1 },
+  { id:'a2', ico:'📚', name:'Estudioso', desc:'Concluiu 5 aulas', check:(p)=>p.lessonsDone>=5 },
+  { id:'a3', ico:'🎓', name:'Dedicação', desc:'Concluiu 10 aulas', check:(p)=>p.lessonsDone>=10 },
+  { id:'a4', ico:'🚗', name:'Motorista registrado', desc:'Cadastrou um veículo', check:(p)=>p.vehicles>=1 },
+  { id:'a5', ico:'🛠️', name:'Preventivo', desc:'Registrou uma manutenção', check:(p)=>p.maintenance>=1 },
+  { id:'a6', ico:'📄', name:'Manual em mãos', desc:'Associou um manual a um veículo', check:(p)=>p.hasManual },
+  { id:'a7', ico:'🧪', name:'Curioso técnico', desc:'Consultou o laboratório', check:(p)=>p.visitedLab },
+  { id:'a8', ico:'📖', name:'Glossarista', desc:'Visitou o glossário', check:(p)=>p.visitedGlossary }
+];
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+const Auth = {
+  seed() {
+    const users = DB.get('users', []);
+    if (!users.find(u => u.email === 'admin@autocare.app')) {
+      users.push({ id:'admin', name:'Administrador', email:'admin@autocare.app', password: simpleHash('admin123'), role:'admin', createdAt: new Date().toISOString() });
+      DB.set('users', users);
+    }
+  },
+  register(name, email, password) {
+    const users = DB.get('users', []);
+    if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) return { error: 'E-mail já cadastrado.' };
+    const user = { id: uid(), name, email, password: simpleHash(password), role:'user', createdAt: new Date().toISOString() };
+    users.push(user); DB.set('users', users); DB.set('session', { userId: user.id, at: Date.now() });
+    return { user };
+  },
+  login(email, password) {
+    const users = DB.get('users', []);
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === simpleHash(password));
+    if (!user) return { error: 'E-mail ou senha incorretos.' };
+    DB.set('session', { userId: user.id, at: Date.now() });
+    return { user };
+  },
+  logout() { DB.del('session'); },
+  current() { const s = DB.get('session', null); if (!s) return null; return DB.get('users', []).find(u => u.id === s.userId) || null; }
+};
+
+/* ============================================================
+   USER DATA
+   ============================================================ */
+const User = {
+  key(k) { const u = Auth.current(); return u ? `${k}_${u.id}` : k; },
+  vehicles() { return DB.get(this.key('vehicles'), []); },
+  addVehicle(v) { const arr = this.vehicles(); arr.push({ ...v, id: uid(), createdAt: new Date().toISOString() }); DB.set(this.key('vehicles'), arr); return arr[arr.length-1]; },
+  removeVehicle(id) {
+    DB.set(this.key('vehicles'), this.vehicles().filter(v => v.id !== id));
+    DB.del(this.key('manual_' + id));
+    DB.del(this.key('pdf_' + id));
+  },
+  getVehicle(id) { return this.vehicles().find(v => v.id === id); },
+  progress() { return DB.get(this.key('progress'), {}); },
+  saveProgress(p) { DB.set(this.key('progress'), p); },
+  completeLesson(courseId) { const p = this.progress(); p[courseId] = true; this.saveProgress(p); },
+  maintenance() { return DB.get(this.key('maintenance'), []); },
+  addMaintenance(m) { const arr = this.maintenance(); arr.push({ ...m, id: uid(), createdAt: new Date().toISOString() }); DB.set(this.key('maintenance'), arr); return arr; },
+  toggleMaintenance(id) { const arr = this.maintenance(); const i = arr.findIndex(m => m.id === id); if (i>=0){ arr[i].done = !arr[i].done; DB.set(this.key('maintenance'), arr); } return arr; },
+  removeMaintenance(id) { DB.set(this.key('maintenance'), this.maintenance().filter(m => m.id !== id)); },
+  flags() { return DB.get(this.key('flags'), {}); },
+  setFlag(k) { const f = this.flags(); f[k] = true; DB.set(this.key('flags'), f); },
+  manualSpecs(vid) { return DB.get(this.key('manual_' + vid), {}); },
+  saveManualSpecs(vid, data) { DB.set(this.key('manual_' + vid), data); },
+  stats() {
+    const prog = this.progress();
+    const lessonsDone = Object.keys(prog).length;
+    const f = this.flags();
+    const hasManual = this.vehicles().some(v => DB.get(this.key('pdf_' + v.id), null) || DB.get(this.key('manual_' + v.id), null));
+    return { lessonsDone, vehicles: this.vehicles().length, maintenance: this.maintenance().length, hasManual, visitedLab: !!f.visitedLab, visitedGlossary: !!f.visitedGlossary };
+  }
+};
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function navigate(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
+
+function renderUserArea() {
+  const u = Auth.current();
+  const el = $('#userArea');
+  el.innerHTML = u
+    ? `<a href="#/perfil" class="user-btn"><span class="user-avatar">${esc(u.name.charAt(0).toUpperCase())}</span><span>${esc(u.name.split(' ')[0])}</span></a>`
+    : `<a href="#/login" class="btn btn-primary btn-sm">Entrar</a>`;
+}
+function setActiveNav() {
+  const path = (location.hash.replace('#','').split('/')[1] || '');
+  $$('#mainNav a').forEach(a => {
+    const p = a.getAttribute('data-nav').replace('/','');
+    a.classList.toggle('active', p === path || (path==='' && p===''));
+  });
+}
+
+function render() {
+  renderUserArea(); setActiveNav();
+  const hash = location.hash.replace('#','') || '/';
+  const parts = hash.split('/').filter(Boolean);
+  const app = $('#app');
+  try {
+    if (parts.length === 0) app.innerHTML = Views.home();
+    else if (parts[0] === 'login') app.innerHTML = Views.login();
+    else if (parts[0] === 'register') app.innerHTML = Views.register();
+    else if (parts[0] === 'escola') app.innerHTML = Views.school();
+    else if (parts[0] === 'curso') app.innerHTML = Views.course(parts[1]);
+    else if (parts[0] === 'guias') app.innerHTML = Views.guides();
+    else if (parts[0] === 'guia') app.innerHTML = Views.guide(parts[1]);
+    else if (parts[0] === 'sintomas') app.innerHTML = Views.symptoms();
+    else if (parts[0] === 'sintoma') app.innerHTML = Views.symptom(parts[1]);
+    else if (parts[0] === 'glossario') app.innerHTML = Views.glossary();
+    else if (parts[0] === 'laboratorio') app.innerHTML = parts[1] ? Views.labSystem(parts[1]) : Views.lab();
+    else if (parts[0] === 'veiculos') app.innerHTML = Views.vehicles();
+    else if (parts[0] === 'veiculo') app.innerHTML = Views.vehicleDetail(parts[1]);
+    else if (parts[0] === 'manual') app.innerHTML = parts[1] ? Views.manualViewer(parts[1]) : Views.manualHome();
+    else if (parts[0] === 'calendario') app.innerHTML = Views.calendar();
+    else if (parts[0] === 'perfil') app.innerHTML = Views.profile();
+    else if (parts[0] === 'sobre') app.innerHTML = Views.sobre();
+    else app.innerHTML = Views.notFound();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="container"><div class="alert alert-danger">Erro: ${esc(e.message)}</div></div>`;
+  }
+  bind();
+  window.scrollTo({ top:0 });
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+const Views = {
+  home() {
+    return `<div class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-badge">PLATAFORMA AUTOMOTIVA EDUCACIONAL</span>
+          <h1>Cuide do seu carro com mais conhecimento.</h1>
+          <p>Aprenda sobre seu veículo, consulte informações importantes do manual e acompanhe os cuidados necessários para manter seu carro em boas condições.</p>
+          <div class="hero-actions">
+            <a href="#/escola" class="btn btn-primary">Conhecer o AutoCare</a>
+            <a href="#/veiculos" class="btn btn-secondary">Cadastrar meu veículo</a>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">Funcionalidades</h2>
+        <p class="section-subtitle">Organize o cuidado do seu veículo em um só lugar.</p>
+        <div class="grid grid-3">
+          ${[
+            ['📖','Manual do veículo','Consulte ou associe o manual oficial e tire dúvidas com busca no documento.','#/manual'],
+            ['🚗','Meu veículo','Cadastre seus carros e acesse painéis individuais com informações e histórico.','#/veiculos'],
+            ['🎓','Aprenda a cuidar','Conteúdos por níveis, do básico ao técnico, com avaliações.','#/escola'],
+            ['✅','Checklist de manutenção','Registre inspeções e acompanhe o que já foi verificado.','#/calendario'],
+            ['🕓','Histórico de serviços','Linha do tempo com data, km, tipo de serviço e observações.','#/calendario'],
+            ['🛡️','Cuidados preventivos','Guias com passo a passo seguro e quando procurar um profissional.','#/guias']
+          ].map(([ico,t,d,href]) => `
+            <a href="${href}" class="card link" style="text-decoration:none;color:inherit">
+              <div class="card-icon" style="font-size:26px;margin-bottom:10px">${ico}</div>
+              <div class="card-title">${t}</div>
+              <p class="card-desc">${d}</p>
+            </a>`).join('')}
+        </div>
+      </section>
+      <div class="alert alert-warn">
+        <span>⚠️</span>
+        <div><b>Aviso educativo:</b> o conteúdo não substitui o manual oficial. Informações específicas devem ser conferidas no manual da versão correta. Não trabalhe sob um veículo sustentado apenas por macaco. Reparos em freios, direção, airbags, combustível e alta tensão devem ser feitos por profissionais qualificados.</div>
+      </div>
+    </div>`;
+  },
+
+  login() {
+    return `<div class="container"><div class="auth-wrap"><div class="auth-card">
+      <h2 style="color:var(--text);margin-bottom:6px;font-size:22px">Bem-vindo de volta</h2>
+      <p class="text-muted mb-4" style="font-size:14px">Entre para acessar seu progresso, garagem e manuais.</p>
+      <div id="loginAlert"></div>
+      <form id="loginForm">
+        <div class="form-group"><label>E-mail</label><input type="email" class="form-control" name="email" required placeholder="seu@email.com"></div>
+        <div class="form-group"><label>Senha</label><input type="password" class="form-control" name="password" required placeholder="••••••"></div>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+      <p class="text-sm text-muted" style="text-align:center;margin-top:18px">Não tem conta? <a href="#/register">Cadastre-se grátis</a></p>
+      <div class="alert alert-info" style="margin-top:18px;font-size:12px"><span>ℹ️</span><div>Admin demo:<br><code>admin@autocare.app</code> / <code>admin123</code></div></div>
+    </div></div></div>`;
+  },
+
+  register() {
+    return `<div class="container"><div class="auth-wrap"><div class="auth-card">
+      <h2 style="color:var(--text);margin-bottom:6px;font-size:22px">Criar conta</h2>
+      <p class="text-muted mb-4" style="font-size:14px">Seus dados ficam salvos no seu dispositivo.</p>
+      <div id="registerAlert"></div>
+      <form id="registerForm">
+        <div class="form-group"><label>Nome</label><input class="form-control" name="name" required minlength="2" placeholder="Seu nome"></div>
+        <div class="form-group"><label>E-mail</label><input type="email" class="form-control" name="email" required placeholder="seu@email.com"></div>
+        <div class="form-group"><label>Senha</label><input type="password" class="form-control" name="password" required minlength="6" placeholder="Mínimo 6 caracteres"></div>
+        <button class="btn btn-primary btn-block" type="submit">Criar conta</button>
+      </form>
+      <p class="text-sm text-muted" style="text-align:center;margin-top:18px">Já tem conta? <a href="#/login">Entrar</a></p>
+    </div></div></div>`;
+  },
+
+  school() {
+    return `<div class="container">
+      <h1 class="section-title">Aprenda a cuidar</h1>
+      <p class="section-subtitle">Conteúdos progressivos com material original e avaliações. Nenhum vídeo externo é apresentado sem fonte.</p>
+      ${LEVELS.map(l => `
+        <div class="level-block">
+          <div class="level-header">
+            <div class="level-num">${l.id}</div>
+            <div class="level-info"><h3>Nível ${l.id} — ${esc(l.name)}</h3><p>${esc(l.desc)}</p></div>
+          </div>
+          <div class="grid grid-3">
+            ${COURSES.filter(c=>c.level===l.id).map(c => courseCard(c)).join('')}
+          </div>
+        </div>`).join('')}
+      <div class="alert alert-info"><span>ℹ️</span><div>Não há vídeos vinculados nesta versão — os conteúdos são materiais textuais originais.</div></div>
+    </div>`;
+  },
+
+  course(id) {
+    const c = COURSES.find(x => x.id === id);
+    if (!c) return Views.notFound();
+    const done = Auth.current() && User.progress()[id];
+    const level = LEVELS.find(l => l.id === c.level);
+    return `<div class="container">
+      <div class="crumbs"><a href="#/escola">Aprenda</a> › <a href="#/escola">Nível ${level.id}</a> › <span>${esc(c.title)}</span></div>
+      <div class="lesson-content">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span class="badge badge-blue">Nível ${level.id} — ${esc(level.name)}</span>
+          ${done ? '<span class="badge badge-green">✓ Concluído</span>' : ''}
+        </div>
+        <h2>${c.icon} ${esc(c.title)}</h2>
+        <p style="color:var(--text2);font-size:14px">${esc(c.desc)}</p>
+        <div style="height:16px"></div>
+        <p>${esc(c.content)}</p>
+        <div class="lesson-points"><b style="font-size:13px;color:var(--text);display:block;margin-bottom:6px">Pontos-chave</b>
+          <ul style="list-style:none;padding:0">${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+        </div>
+        <div class="quiz-box">
+          <h3>📝 Avaliação rápida</h3>
+          <p style="font-size:14px;margin-bottom:14px;color:var(--text2)">${esc(c.quiz.q)}</p>
+          <form id="quizForm">
+            ${c.quiz.opts.map((o,i)=>`<label class="quiz-opt"><input type="radio" name="answer" value="${i}"> ${esc(o)}</label>`).join('')}
+            <button class="btn btn-primary btn-sm" style="margin-top:10px" type="submit">Responder</button>
+          </form>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+        <div class="alert alert-info" style="margin-top:22px;font-size:12px"><span>📚</span><div><b>Fontes:</b> material original baseado em conceitos gerais de mecânica. Confirme especificações no manual do seu veículo. <b>Atualizado:</b> ${new Date().toLocaleDateString('pt-BR')}.</div></div>
+      </div>
+    </div>`;
+  },
+
+  guides() {
+    return `<div class="container">
+      <h1 class="section-title">Guias de manutenção</h1>
+      <p class="section-subtitle">Verificações seguras do dia a dia.</p>
+      <div class="grid grid-3">
+        ${GUIDES.map(g => `
+          <a href="#/guia/${g.id}" class="card link" style="text-decoration:none;color:inherit">
+            <div class="card-title"><span class="card-icon">${g.icon}</span>${esc(g.title)}</div>
+            <p class="card-desc">${esc(g.objective)}</p>
+            <div class="card-meta"><span class="badge badge-blue">${esc(g.difficulty)}</span><span>⏱️ ${esc(g.time)}</span></div>
+          </a>`).join('')}
+      </div>
+    </div>`;
+  },
+
+  guide(id) {
+    const g = GUIDES.find(x => x.id === id);
+    if (!g) return Views.notFound();
+    return `<div class="container">
+      <div class="crumbs"><a href="#/guias">Guias</a> › <span>${esc(g.title)}</span></div>
+      <div class="lesson-content">
+        <h1 style="font-size:24px;color:var(--text);margin-bottom:8px">${g.icon} ${esc(g.title)}</h1>
+        <p style="color:var(--text2);font-size:14px">${esc(g.objective)}</p>
+        <div class="guide-meta">
+          <div><small>Dificuldade</small><b>${esc(g.difficulty)}</b></div>
+          <div><small>Tempo</small><b>${esc(g.time)}</b></div>
+          <div><small>Ferramentas</small><b>${g.tools.length}</b></div>
+        </div>
+        <h3 style="font-size:15px;color:var(--text);margin-top:20px">🔧 Ferramentas</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${g.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        <h3 style="font-size:15px;color:var(--text);margin-top:20px">🛡️ Segurança</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${g.safety.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        <h3 style="font-size:15px;color:var(--text);margin-top:20px">📋 Passo a passo</h3>
+        <ol class="steps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+        <h3 style="font-size:15px;color:var(--text);margin-top:20px">❌ Erros comuns</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${g.errors.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="alert alert-warn" style="margin-top:20px"><span>⚠️</span><div><b>Quando procurar um profissional:</b><ul style="margin:6px 0 0 20px">${g.whenPro.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div></div>
+        <p class="text-sm text-muted mt-3"><b>Fonte:</b> ${esc(g.sources)}</p>
+      </div>
+    </div>`;
+  },
+
+  symptoms() {
+    const cats = [...new Set(SYMPTOMS.map(s=>s.cat))];
+    return `<div class="container">
+      <h1 class="section-title">Central de sintomas</h1>
+      <p class="section-subtitle">Informações educativas — não substituem diagnóstico profissional.</p>
+      ${cats.map(cat => `
+        <div class="mb-4"><h3 style="font-size:15px;color:var(--text);margin-bottom:10px">${esc(cat)}</h3>
+          ${SYMPTOMS.filter(s=>s.cat===cat).map(s => `
+            <a href="#/sintoma/${s.id}" class="symptom-item sev-${s.severity}" style="text-decoration:none;color:inherit">
+              <b style="font-size:14px;color:var(--text)">${esc(s.name)}</b>
+              <span class="badge ${s.severity==='urgent'?'badge-red':s.severity==='attention'?'badge-yellow':'badge-blue'}">${s.severity==='urgent'?'Urgente':s.severity==='attention'?'Atenção':'Informativo'}</span>
+            </a>`).join('')}
+        </div>`).join('')}
+      <div class="alert alert-danger"><span>🚨</span><div><b>Classificação:</b> Informativo = observar. Atenção = avaliação recomendada. Urgente = interromper o uso e procurar assistência.</div></div>
+    </div>`;
+  },
+
+  symptom(id) {
+    const s = SYMPTOMS.find(x => x.id === id);
+    if (!s) return Views.notFound();
+    const sevLabel = s.severity === 'urgent' ? 'Urgente' : s.severity === 'attention' ? 'Atenção' : 'Informativo';
+    const sevClass = s.severity === 'urgent' ? 'badge-red' : s.severity === 'attention' ? 'badge-yellow' : 'badge-blue';
+    return `<div class="container">
+      <div class="crumbs"><a href="#/sintomas">Sintomas</a> › <span>${esc(s.name)}</span></div>
+      <div class="lesson-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <h1 style="font-size:22px;color:var(--text)">${esc(s.name)}</h1>
+          <span class="badge ${sevClass}">${sevLabel}</span>
+        </div>
+        <p class="text-sm text-muted mb-4">Categoria: <b>${esc(s.cat)}</b></p>
+        <h3 style="font-size:14px;color:var(--text)">Possíveis causas</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${s.causes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h3 style="font-size:14px;color:var(--text);margin-top:16px">Componentes</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${s.components.map(c=>`<span class="badge badge-gray">${esc(c)}</span>`).join('')}</div>
+        <h3 style="font-size:14px;color:var(--text);margin-top:16px">Verificações seguras</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${s.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="alert alert-${s.severity==='urgent'?'danger':s.severity==='attention'?'warn':'info'}" style="margin-top:20px"><span>${s.severity==='urgent'?'🚨':s.severity==='attention'?'⚠️':'ℹ️'}</span><div><b>Recomendação:</b> ${esc(s.urgency)}</div></div>
+        <p class="text-sm text-muted mt-3"><b>Fonte:</b> conteúdo educacional. Diagnóstico definitivo exige testes por profissional.</p>
+      </div>
+    </div>`;
+  },
+
+  glossary() {
+    if (Auth.current()) User.setFlag('visitedGlossary');
+    return `<div class="container">
+      <h1 class="section-title">Glossário automotivo</h1>
+      <p class="section-subtitle">Termos técnicos explicados de forma simples e técnica.</p>
+      <div style="margin-bottom:22px;max-width:520px"><input class="form-control" id="glossSearch" placeholder="🔎 Pesquisar termo..."></div>
+      <div id="glossList" class="grid grid-2">
+        ${GLOSSARY.map(g => `<div class="term-card">
+          <h3>📘 ${esc(g.term)}</h3>
+          <div class="term-section"><small>Simples</small><p>${esc(g.simple)}</p></div>
+          <div class="term-section"><small>Técnica</small><p>${esc(g.tech)}</p></div>
+          <div class="term-section"><small>Exemplo</small><p>${esc(g.ex)}</p></div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  },
+
+  lab() {
+    if (Auth.current()) User.setFlag('visitedLab');
+    return `<div class="container">
+      <h1 class="section-title">Laboratório automotivo</h1>
+      <p class="section-subtitle">Diagramas didáticos dos principais sistemas.</p>
+      <div class="lab-grid">
+        ${LAB_SYSTEMS.map(l => `<a href="#/laboratorio/${l.id}" class="lab-sys" style="text-decoration:none;color:inherit"><span class="ico">${l.icon}</span><b>${esc(l.name)}</b><small>${esc(l.desc)}</small></a>`).join('')}
+      </div>
+      <div class="alert alert-info" style="margin-top:24px"><span>ℹ️</span><div>Diagramas esquemáticos. A AUTOCARE não fornece instruções para modificações que comprometam a segurança.</div></div>
+    </div>`;
+  },
+
+  labSystem(id) {
+    const l = LAB_SYSTEMS.find(x => x.id === id);
+    if (!l) return Views.notFound();
+    return `<div class="container">
+      <div class="crumbs"><a href="#/laboratorio">Laboratório</a> › <span>${esc(l.name)}</span></div>
+      <div class="lab-view">
+        <h2 style="color:var(--text);font-size:20px;margin-bottom:6px">${l.icon} ${esc(l.name)}</h2>
+        <p class="text-muted mb-4" style="font-size:14px">${esc(l.desc)}</p>
+        <div class="svg-wrap">${l.svg}</div>
+        <h3 style="font-size:14px;color:var(--text);margin-bottom:10px">Componentes</h3>
+        <ul style="margin:8px 0 0 20px;font-size:14px;color:var(--text2)">${l.parts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+        <p class="text-sm text-muted mt-3">Diagrama esquemático didático.</p>
+      </div>
+    </div>`;
+  },
+
+  /* ---------- GARAGEM ---------- */
+  vehicles() {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const vs = User.vehicles();
+    return `<div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+        <div><h1 class="section-title" style="margin-bottom:0">Minha garagem</h1><p class="section-subtitle" style="margin-bottom:0">Cadastre seus veículos e acesse manuais, histórico e checklist.</p></div>
+        <button class="btn btn-primary" id="addVehicleBtn">+ Adicionar veículo</button>
+      </div>
+      <div id="vehicleForm" style="display:none" class="card mb-3">
+        <h3 style="color:var(--text);font-size:16px;margin-bottom:14px">Novo veículo</h3>
+        <form id="addVehicleForm">
+          <div class="form-row">
+            <div class="form-group"><label>Marca *</label><input class="form-control" name="brand" required placeholder="Ex.: Volkswagen"></div>
+            <div class="form-group"><label>Modelo *</label><input class="form-control" name="model" required placeholder="Ex.: Polo"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Ano *</label><input class="form-control" name="year" required type="number" min="1950" max="2100" placeholder="2022"></div>
+            <div class="form-group"><label>Versão</label><input class="form-control" name="version" placeholder="Ex.: 1.0 TSI"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Combustível *</label><select class="form-control" name="fuel" required><option value="">Selecione</option><option>Gasolina</option><option>Etanol</option><option>Flex</option><option>Diesel</option><option>GNV</option><option>Híbrido</option><option>Elétrico</option></select></div>
+            <div class="form-group"><label>Quilometragem (km) *</label><input class="form-control" type="number" min="0" name="km" required placeholder="45000"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Salvar veículo</button>
+          <button class="btn btn-outline" type="button" id="cancelAddVehicle">Cancelar</button>
+        </form>
+      </div>
+      ${vs.length === 0 ? `<div class="empty"><div class="ico">🚗</div><p>Nenhum veículo cadastrado.</p></div>` : `
+        <div class="grid grid-2">${vs.map(v => `
+          <div class="vehicle-card">
+            <div style="display:flex;gap:14px;align-items:center">
+              <div class="vehicle-icon">🚙</div>
+              <div class="vehicle-info"><h4>${esc(v.brand)} ${esc(v.model)} ${esc(v.year)}</h4><p>${esc(v.version||'')} · ${esc(v.fuel)} · ${v.km.toLocaleString('pt-BR')} km</p></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="#/veiculo/${v.id}" class="btn btn-primary btn-sm">Painel</a>
+              <a href="#/manual/${v.id}" class="btn btn-outline btn-sm">Manual</a>
+              <button class="btn btn-ghost btn-sm" data-del-vehicle="${v.id}" style="color:var(--red)">Remover</button>
+            </div>
+          </div>`).join('')}</div>`}
+    </div>`;
+  },
+
+  vehicleDetail(id) {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const v = User.getVehicle(id);
+    if (!v) return Views.notFound();
+    const hasPdf = !!DB.get(User.key('pdf_' + id), null);
+    const maint = User.maintenance().filter(m => m.vehicleId === id);
+    return `<div class="container">
+      <div class="crumbs"><a href="#/veiculos">Garagem</a> › <span>${esc(v.brand)} ${esc(v.model)}</span></div>
+      <div class="v-detail-head">
+        <h1>${esc(v.brand)} ${esc(v.model)} ${esc(v.year)}</h1>
+        <p>${esc(v.version||'')} · ${esc(v.fuel)} · ${v.km.toLocaleString('pt-BR')} km</p>
+        <div class="spec-grid">
+          <div class="spec-item"><small>Manual associado</small><b>${hasPdf ? '✓ Sim' : 'Não'}</b></div>
+          <div class="spec-item"><small>Registros de manutenção</small><b>${maint.length}</b></div>
+          <div class="spec-item"><small>Cadastrado em</small><b>${fmtDate(v.createdAt)}</b></div>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <a href="#/manual/${v.id}" class="card link" style="text-decoration:none;color:inherit"><div class="card-title">📖 Manual</div><p class="card-desc">Visualize o PDF e registre especificações confirmadas.</p></a>
+        <a href="#/calendario" class="card link" style="text-decoration:none;color:inherit"><div class="card-title">🕓 Histórico</div><p class="card-desc">Registre e consulte serviços deste veículo.</p></a>
+        <a href="#/sintomas" class="card link" style="text-decoration:none;color:inherit"><div class="card-title">🩺 Sintomas</div><p class="card-desc">Consulte possíveis causas de anomalias.</p></a>
+      </div>
+      ${!hasPdf ? `<div class="alert alert-warn mt-3"><span>⚠️</span><div><b>Manual não encontrado.</b> A AUTOCARE não busca manuais online automaticamente. Associe o PDF do manual oficial do seu veículo na área <a href="#/manual/${v.id}">Manual</a>.</div></div>` : ''}
+    </div>`;
+  },
+
+  /* ---------- MANUAL DIGITAL ---------- */
+  manualHome() {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const vs = User.vehicles();
+    if (vs.length === 0) {
+      return `<div class="container">
+        <h1 class="section-title">Manual do meu veículo</h1>
+        <div class="empty"><div class="ico">📖</div><p>Cadastre um veículo primeiro.</p><a href="#/veiculos" class="btn btn-primary mt-3">Ir para a garagem</a></div>
+      </div>`;
+    }
+    return `<div class="container">
+      <h1 class="section-title">Manual do meu veículo</h1>
+      <p class="section-subtitle">Selecione um veículo para visualizar o manual associado ou enviar o PDF oficial.</p>
+      <div class="grid grid-2">
+        ${vs.map(v => {
+          const hasPdf = !!DB.get(User.key('pdf_' + v.id), null);
+          return `<div class="card">
+            <div class="card-title">🚙 ${esc(v.brand)} ${esc(v.model)} ${esc(v.year)}</div>
+            <p class="card-desc">${esc(v.version||'')} · ${esc(v.fuel)}</p>
+            <div class="card-meta"><span class="badge ${hasPdf?'badge-green':'badge-yellow'}">${hasPdf?'Manual associado':'Sem manual'}</span></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+              <a href="#/manual/${v.id}" class="btn btn-primary btn-sm">${hasPdf?'Abrir manual':'Associar manual'}</a>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="alert alert-warn mt-3"><span>⚠️</span><div><b>Importante:</b> a AUTOCARE não realiza busca online automática de manuais. Você deve enviar o PDF do manual oficial do fabricante correspondente ao seu veículo. Não inventamos links nem apresentamos manuais de outra versão como compatíveis.</div></div>
+    </div>`;
+  },
+
+  manualViewer(id) {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const v = User.getVehicle(id);
+    if (!v) return Views.notFound();
+    const hasPdf = !!DB.get(User.key('pdf_' + id), null);
+    const specs = User.manualSpecs(id);
+    return `<div class="container">
+      <div class="crumbs"><a href="#/veiculos">Garagem</a> › <a href="#/veiculo/${id}">${esc(v.brand)} ${esc(v.model)}</a> › <span>Manual</span></div>
+      <div class="manual-hero">
+        <h1>📖 Manual — ${esc(v.brand)} ${esc(v.model)} ${esc(v.year)}</h1>
+        <p>${esc(v.version||'')} · ${esc(v.fuel)} · ${hasPdf?'PDF associado':'Nenhum PDF associado'}</p>
+        <div class="manual-actions">
+          ${hasPdf ? `<button class="btn btn-primary btn-sm" id="openPdfBtn">Abrir leitor</button><button class="btn btn-outline btn-sm" id="removePdfBtn">Remover PDF</button>` : `<label class="btn btn-primary btn-sm" style="cursor:pointer">📄 Enviar PDF do manual<input type="file" id="pdfUpload" accept="application/pdf" style="display:none"></label>`}
+          <a href="#/veiculo/${id}" class="btn btn-outline btn-sm">Voltar ao veículo</a>
+        </div>
+      </div>
+
+      <div id="pdfArea"></div>
+
+      <div class="card mt-3">
+        <h3 style="font-size:16px;color:var(--text);margin-bottom:14px">Especificações confirmadas (do manual)</h3>
+        <p class="text-sm text-muted mb-3">A AUTOCARE não inventa especificações. Preencha com as informações do manual oficial. Campos vazios ficam como "não confirmados".</p>
+        <form id="manualForm">
+          <div class="form-row">
+            ${[['oil','Óleo do motor recomendado'],['oilCap','Capacidade de óleo (L)'],['coolant','Líquido de arrefecimento'],['tirePressure','Pressão dos pneus (frente/trás)'],['fuelSpec','Combustível especificado'],['battery','Bateria (especificação)'],['interval','Intervalo de manutenção'],['transmission','Fluido de transmissão']].map(([k,label]) => `
+              <div class="form-group"><label>${label}</label><input class="form-control" name="${k}" value="${esc(specs[k]||'')}" placeholder="Consulte o manual oficial"></div>`).join('')}
+          </div>
+          <button class="btn btn-primary" type="submit">Salvar especificações</button>
+        </form>
+      </div>
+
+      <div class="alert alert-info mt-3"><span>ℹ️</span><div><b>Limitações:</b> o PDF enviado fica armazenado apenas no seu navegador (localStorage). Se limpar os dados do navegador, o PDF será perdido. Não há sincronização entre dispositivos nesta versão.</div></div>
+    </div>`;
+  },
+
+  calendar() {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const vs = User.vehicles();
+    const items = User.maintenance();
+    const types = ['Troca de óleo','Troca de filtros','Revisão','Pneus','Freios','Bateria','Correia dentada','Outros'];
+    return `<div class="container">
+      <h1 class="section-title">Histórico de manutenção</h1>
+      <p class="section-subtitle">Registre serviços e acompanhe o histórico do seu veículo.</p>
+      ${vs.length === 0 ? `<div class="alert alert-warn"><span>⚠️</span><div>Cadastre um veículo em <a href="#/veiculos">Minha garagem</a> para registrar manutenções.</div></div>` : ''}
+      <div class="card mb-3">
+        <h3 style="color:var(--text);font-size:16px;margin-bottom:14px">Novo registro</h3>
+        <form id="maintForm">
+          <div class="form-row">
+            <div class="form-group"><label>Veículo</label><select class="form-control" name="vehicleId"><option value="">--</option>${vs.map(v=>`<option value="${v.id}">${esc(v.brand)} ${esc(v.model)} (${esc(v.year)})</option>`).join('')}</select></div>
+            <div class="form-group"><label>Tipo</label><select class="form-control" name="type">${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Quilometragem</label><input class="form-control" type="number" min="0" name="km" placeholder="45000"></div>
+            <div class="form-group"><label>Data</label><input class="form-control" type="date" name="date" value="${new Date().toISOString().slice(0,10)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Estabelecimento</label><input class="form-control" name="shop" placeholder="Oficina / profissional"></div>
+            <div class="form-group"><label>Valor (opcional)</label><input class="form-control" name="cost" placeholder="R$ 0,00"></div>
+          </div>
+          <div class="form-group"><label>Observações</label><input class="form-control" name="notes" placeholder="Ex.: Óleo 5W-30, filtro trocado"></div>
+          <button class="btn btn-primary" type="submit">Registrar</button>
+        </form>
+      </div>
+      <h3 style="font-size:16px;color:var(--text);margin-bottom:12px">Linha do tempo (${items.length})</h3>
+      ${items.length === 0 ? `<div class="empty"><div class="ico">🕓</div><p>Nenhum registro ainda.</p></div>` : items.slice().reverse().map(it => {
+        const v = vs.find(x=>x.id===it.vehicleId);
+        return `<div class="cal-item ${it.done?'done':''}">
+          <div class="check" data-maint-toggle="${it.id}">${it.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>':''}</div>
+          <div class="cal-info">
+            <b>${esc(it.type)} ${v?`— ${esc(v.brand)} ${esc(v.model)}`:''}</b>
+            <small>${it.date?new Date(it.date).toLocaleDateString('pt-BR'):''} ${it.km?`· ${Number(it.km).toLocaleString('pt-BR')} km`:''} ${it.shop?'· '+esc(it.shop):''} ${it.cost?'· '+esc(it.cost):''} ${it.notes?'· '+esc(it.notes):''}</small>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-maint-del="${it.id}" style="color:var(--red)">Remover</button>
+        </div>`;
+      }).join('')}
+    </div>`;
+  },
+
+  profile() {
+    if (!Auth.current()) { location.hash = '#/login'; return ''; }
+    const u = Auth.current();
+    const stats = User.stats();
+    return `<div class="container">
+      <div class="profile-header">
+        <div class="profile-avatar">${esc(u.name.charAt(0).toUpperCase())}</div>
+        <div style="flex:1"><h2>${esc(u.name)}</h2><p>${esc(u.email)} · Desde ${fmtDate(u.createdAt)}</p></div>
+        <button class="btn btn-outline" id="logoutBtn" style="background:rgba(255,255,255,.05);color:var(--text);border-color:var(--border)">Sair</button>
+      </div>
+      <div class="profile-stats">
+        <div class="stat-card"><div class="v">${stats.lessonsDone}</div><div class="l">Aulas concluídas</div></div>
+        <div class="stat-card"><div class="v">${stats.vehicles}</div><div class="l">Veículos</div></div>
+        <div class="stat-card"><div class="v">${stats.maintenance}</div><div class="l">Manutenções</div></div>
+        <div class="stat-card"><div class="v">${stats.hasManual?'✓':'—'}</div><div class="l">Manual associado</div></div>
+      </div>
+      <h3 style="font-size:17px;color:var(--text);margin-bottom:14px">Conquistas</h3>
+      <div class="grid grid-2">
+        ${ACHIEVEMENTS.map(a => `<div class="achievement ${a.check(stats)?'':'locked'}"><div class="ico">${a.ico}</div><div><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></div></div>`).join('')}
+      </div>
+      <div class="mt-4">
+        <h3 style="font-size:17px;color:var(--text);margin-bottom:14px">Histórico de aprendizagem</h3>
+        ${stats.lessonsDone === 0 ? `<p class="text-muted">Nenhum curso iniciado. <a href="#/escola">Comece agora</a>.</p>` : `<div class="grid grid-2">${COURSES.filter(c => User.progress()[c.id]).map(c => `<a href="#/curso/${c.id}" class="card link" style="text-decoration:none;color:inherit"><div class="card-title"><span class="badge badge-green">✓</span>${esc(c.title)}</div><p class="card-desc">Nível ${c.level}</p></a>`).join('')}</div>`}
+      </div>
+    </div>`;
+  },
+
+  sobre() {
+    return `<div class="container">
+      <h1 class="section-title">Sobre e fontes</h1>
+      <div class="lesson-content">
+        <p>A AUTOCARE é uma plataforma educacional e de organização automotiva. O conteúdo não substitui o manual oficial do fabricante nem diagnósticos profissionais.</p>
+        <h3 style="font-size:15px;color:var(--text);margin-top:18px">Fontes prioritárias</h3>
+        <ul style="margin:10px 0 0 20px;font-size:14px;color:var(--text2)">
+          <li>Manuais oficiais das montadoras</li><li>Documentação técnica dos fabricantes</li><li>Materiais educacionais do SENAI</li><li>Publicações técnicas da Bosch</li><li>Fabricantes de componentes</li><li>Normas de segurança aplicáveis</li>
+        </ul>
+        <div class="alert alert-warn" style="margin-top:18px"><span>⚠️</span><div>Não realize inspeções em locais inseguros. Não abra reservatórios de arrefecimento quentes. Não trabalhe sob veículo sustentado apenas por macaco. Reparos em sistemas críticos devem ser feitos por profissionais qualificados.</div></div>
+      </div>
+    </div>`;
+  },
+
+  notFound() {
+    return `<div class="container"><div class="empty"><div class="ico">🔧</div><h2 style="color:var(--text);margin-bottom:6px">Página não encontrada</h2><p>O endereço não existe.</p><a href="#/" class="btn btn-primary mt-3">Voltar ao início</a></div></div>`;
+  }
+};
+
+function courseCard(c) {
+  const done = Auth.current() && User.progress()[c.id];
+  return `<a href="#/curso/${c.id}" class="card link course-card" style="text-decoration:none;color:inherit">
+    <div class="card-title"><span class="card-icon">${c.icon}</span>${esc(c.title)} ${done?'<span class="badge badge-green" style="margin-left:auto">✓</span>':''}</div>
+    <p class="card-desc">${esc(c.desc)}</p>
+    <div class="progress-bar"><div style="width:${done?100:0}%"></div></div>
+  </a>`;
+}
+
+/* ============================================================
+   PDF VIEWER (PDF.js)
+   ============================================================ */
+const PDFViewer = {
+  doc: null, page: 1, scale: 1.2, vehicleId: null,
+  async load(vehicleId, container) {
+    this.vehicleId = vehicleId;
+    const stored = DB.get(User.key('pdf_' + vehicleId), null);
+    if (!stored) { container.innerHTML = `<div class="pdf-empty"><div class="ico">📄</div><p>Nenhum PDF associado. Envie o manual oficial para visualizar.</p></div>`; return; }
+    container.innerHTML = `<div class="pdf-viewer-wrap"><div class="pdf-toolbar">
+      <button id="pdfPrev">←</button><span class="page-info" id="pdfPageInfo">Carregando…</span><button id="pdfNext">→</button>
+      <button id="pdfZoomOut">−</button><button id="pdfZoomIn">+</button>
+      <button id="pdfFullscreen">⛶</button>
+      <input type="text" id="pdfSearchInput" placeholder="Buscar no PDF...">
+      <button id="pdfSearchBtn">🔍</button>
+    </div><div class="pdf-canvas-wrap" id="pdfCanvasWrap"><canvas id="pdfCanvas"></canvas></div></div>`;
+    try {
+      const raw = atob(stored.data);
+      const arr = new Uint8Array(raw.length);
+      for (let i=0;i<raw.length;i++) arr[i] = raw.charCodeAt(i);
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      this.doc = await pdfjsLib.getDocument({ data: arr }).promise;
+      this.page = 1; this.scale = 1.2;
+      await this.renderPage();
+      this.bindToolbar();
+    } catch(e) {
+      console.error(e);
+      container.innerHTML = `<div class="pdf-empty"><div class="ico">⚠️</div><p>Não foi possível ler o PDF. O arquivo pode estar corrompido ou protegido.</p></div>`;
+    }
+  },
+  async renderPage() {
+    if (!this.doc) return;
+    const canvas = $('#pdfCanvas'); if (!canvas) return;
+    const page = await this.doc.getPage(this.page);
+    const viewport = page.getViewport({ scale: this.scale });
+    const ctx = canvas.getContext('2d');
+    canvas.width = viewport.width; canvas.height = viewport.height;
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const info = $('#pdfPageInfo');
+    if (info) info.textContent = `${this.page} / ${this.doc.numPages}`;
+  },
+  bindToolbar() {
+    $('#pdfPrev')?.addEventListener('click', () => { if (this.page>1){this.page--;this.renderPage();} });
+    $('#pdfNext')?.addEventListener('click', () => { if (this.doc && this.page<this.doc.numPages){this.page++;this.renderPage();} });
+    $('#pdfZoomIn')?.addEventListener('click', () => { this.scale = Math.min(3, this.scale+0.2); this.renderPage(); });
+    $('#pdfZoomOut')?.addEventListener('click', () => { this.scale = Math.max(0.5, this.scale-0.2); this.renderPage(); });
+    $('#pdfFullscreen')?.addEventListener('click', () => { const w = $('#pdfCanvasWrap'); if (w) { if (document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen?.(); } });
+    $('#pdfSearchBtn')?.addEventListener('click', async () => {
+      const q = $('#pdfSearchInput')?.value?.trim();
+      if (!q || !this.doc) return;
+      for (let p=1;p<=this.doc.numPages;p++){
+        const pg = await this.doc.getPage(p);
+        const tc = await pg.getTextContent();
+        if (tc.items.some(it => it.str.toLowerCase().includes(q.toLowerCase()))) {
+          this.page = p; await this.renderPage();
+          alert(`Encontrado na página ${p}.`);
+          return;
+        }
+      }
+      alert('Termo não encontrado neste PDF.');
+    });
+  },
+  async saveFile(vehicleId, file) {
+    if (file.size > 4 * 1024 * 1024) { alert('PDF muito grande para o armazenamento local (máx. ~4 MB).'); return false; }
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const b64 = btoa(new Uint8Array(reader.result).reduce((a,b)=>a+String.fromCharCode(b),''));
+        DB.set(User.key('pdf_' + vehicleId), { data: b64, name: file.name, size: file.size, at: Date.now() });
+        resolve(true);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+};
+
+/* ============================================================
+   BINDINGS
+   ============================================================ */
+function bind() {
+  const path = location.hash.replace('#','').split('/').filter(Boolean);
+
+  const lf = $('#loginForm');
+  if (lf) lf.onsubmit = (e) => { e.preventDefault(); const fd = new FormData(lf); const r = Auth.login(fd.get('email'), fd.get('password')); if (r.error) $('#loginAlert').innerHTML = `<div class="alert alert-danger">${esc(r.error)}</div>`; else navigate('#/perfil'); };
+
+  const rf = $('#registerForm');
+  if (rf) rf.onsubmit = (e) => { e.preventDefault(); const fd = new FormData(rf); const r = Auth.register(fd.get('name'), fd.get('email'), fd.get('password')); if (r.error) $('#registerAlert').innerHTML = `<div class="alert alert-danger">${esc(r.error)}</div>`; else navigate('#/perfil'); };
+
+  $('#logoutBtn') && ($('#logoutBtn').onclick = () => { Auth.logout(); navigate('#/'); });
+
+  const qf = $('#quizForm');
+  if (qf) {
+    const courseId = path[1];
+    const c = COURSES.find(x => x.id === courseId);
+    qf.onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(qf); const ans = fd.get('answer'); if (ans === null) return;
+      const idx = Number(ans); const correct = idx === c.quiz.a;
+      $$('.quiz-opt', qf).forEach((el, i) => { el.classList.remove('correct','wrong'); if (i === c.quiz.a) el.classList.add('correct'); else if (i === idx) el.classList.add('wrong'); });
+      if (Auth.current() && correct) User.completeLesson(courseId);
+      const fb = $('#quizFeedback'); fb.className = 'quiz-feedback show ' + (correct ? 'ok' : 'err');
+      fb.innerHTML = `<b>${correct?'✓ Correto!':'✗ Incorreto.'}</b> ${esc(c.quiz.exp)}${!Auth.current()?'<br><small><a href="#/login">Entre</a> para salvar seu progresso.</small>':''}`;
+    };
+  }
+
+  const av = $('#addVehicleBtn');
+  if (av) av.onclick = () => { $('#vehicleForm').style.display = 'block'; };
+  const cav = $('#cancelAddVehicle');
+  if (cav) cav.onclick = () => { $('#vehicleForm').style.display = 'none'; };
+  const avf = $('#addVehicleForm');
+  if (avf) avf.onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(avf).entries()); v.km = Number(v.km)||0; User.addVehicle(v); render(); };
+  $$('[data-del-vehicle]').forEach(b => b.onclick = (e) => { e.preventDefault(); if (confirm('Remover este veículo e seus dados associados?')) { User.removeVehicle(b.dataset.delVehicle); render(); } });
+
+  // MANUAL
+  const mf = $('#manualForm');
+  if (mf && path[0]==='manual') mf.onsubmit = (e) => { e.preventDefault(); User.saveManualSpecs(path[1], Object.fromEntries(new FormData(mf).entries())); alert('Especificações salvas.'); render(); };
+
+  const up = $('#pdfUpload');
+  if (up) up.onchange = async () => {
+    const f = up.files[0]; if (!f) return;
+    if (f.type !== 'application/pdf') { alert('Envie um arquivo PDF.'); return; }
+    const ok = await PDFViewer.saveFile(path[1], f);
+    if (ok) { alert('PDF associado com sucesso.'); render(); }
+  };
+  const rp = $('#removePdfBtn');
+  if (rp) rp.onclick = () => { if (confirm('Remover o PDF associado?')) { DB.del(User.key('pdf_' + path[1])); render(); } };
+  const op = $('#openPdfBtn');
+  if (op) op.onclick = () => {
+    const area = $('#pdfArea');
+    if (!area) return;
+    if (PDFViewer.doc && PDFViewer.vehicleId === path[1]) return;
+    area.innerHTML = '<div style="text-align:center;padding:40px"><span class="spinner"></span> Carregando PDF…</div>';
+    PDFViewer.load(path[1], area);
+  };
+
+  // MAINTENANCE
+  const mnt = $('#maintForm');
+  if (mnt) mnt.onsubmit = (e) => { e.preventDefault(); User.addMaintenance(Object.fromEntries(new FormData(mnt).entries())); render(); };
+  $$('[data-maint-toggle]').forEach(el => el.onclick = () => { User.toggleMaintenance(el.dataset.maintToggle); render(); });
+  $$('[data-maint-del]').forEach(el => el.onclick = () => { if (confirm('Remover este registro?')) { User.removeMaintenance(el.dataset.maintDel); render(); } });
+
+  // GLOSSARY
+  const gs = $('#glossSearch');
+  if (gs) gs.oninput = () => { const q = gs.value.toLowerCase().trim(); $$('#glossList .term-card').forEach(card => { card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', () => {
+  Auth.seed();
+  const btn = $('#menuToggle'), nav = $('#mainNav');
+  if (btn && nav) btn.onclick = () => nav.classList.toggle('open');
+  render();
+});
+</script>
+</body>
+</html>
